@@ -1,0 +1,112 @@
+﻿@model Harmonia.Models.GestionAcademica
+
+@{
+    ViewBag.Title = "Gestión Académica";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 class="mt-4 text-center text-primary">Cursos</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["Mensaje"]
+    </div>
+}
+
+<div class="text-center mb-4 float-end">
+    <a href="@Url.Action("CrearCurso", "GestionAcademica")" class="btn btn-primary mr-5">
+        <i class="fas fa-plus"></i> Agregar Cursos
+    </a>
+</div>
+
+<div class="container-fluid py-5">
+    <div class="text-center mb-5">
+        <div class="row">
+            @foreach (var curso in Model.Cursos)
+            {
+                var primerHorario = curso.Horarios.FirstOrDefault();
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="card border-primary shadow-sm rounded-3 overflow-hidden">
+                        <div class="ratio ratio-16x9">
+                            <img class="card-img-top object-fit-cover"
+                                 src="@Url.Content(string.IsNullOrEmpty(curso.ImagenRuta) ? "~/Images/Home/default-course.jpg" : curso.ImagenRuta)"
+                                 alt="@curso.Nombre">
+                        </div>
+
+                        <div class="card-body bg-secondary1 p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small>
+                                    <i class="fa fa-chalkboard-teacher text-primary me-2"></i>
+                                    @(curso.Profesor != null ? $"{curso.Profesor.Nombre} {curso.Profesor.Apellido}" : "Sin profesor")
+                                </small>
+                                <small>
+                                    <i class="fa fa-users text-primary me-2"></i>@curso.TotalEstudiantes estudiante(s)
+                                </small>
+                                <small>
+                                    <i class="far fa-clock text-primary me-2"></i>
+                                    @(primerHorario != null ? primerHorario.HoraDescripcion : "N/D")
+                                </small>
+                            </div>
+
+                            <div class="text-center">
+                                <h5 class="card-title mb-1">@curso.Nombre</h5>
+                                <span class="badge @(curso.Activo ? "bg-success" : "bg-danger")">
+                                    @(curso.Activo ? "Activo" : "Inactivo")
+                                </span>
+                            </div>
+
+                            <div class="border-top mt-3 pt-3">
+                                <div class="d-flex justify-content-between">
+                                    <h6 class="m-0">
+                                        <i class="fa fa-play text-success me-2"></i>
+                                        @(primerHorario != null ? primerHorario.DiaNombre : "Sin día")
+                                    </h6>
+                                    <h6 class="m-0">
+                                        <i class="fa fa-flag-checkered text-danger me-2"></i>
+                                        @(primerHorario != null ? primerHorario.AulaNombre : "Sin aula")
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer bg-light p-3 d-flex justify-content-between">
+                            <button type="button" class="btn btn-outline-danger btn-sm" data-bs-toggle="modal" data-bs-target="#confirmCurso-@curso.Id">
+                                <i class="fas fa-trash-alt"></i> Eliminar
+                            </button>
+                            <a href="@Url.Action("EditarCurso", "GestionAcademica", new { id = curso.Id })" class="btn btn-outline-primary btn-sm">
+                                <i class="fas fa-edit"></i> Editar
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Modal de confirmación -->
+                <div class="modal fade" id="confirmCurso-@curso.Id" tabindex="-1" aria-labelledby="confirmCursoLabel-@curso.Id" aria-hidden="true">
+                    <div class="modal-dialog">
+                        <div class="modal-content border-primary">
+                            <div class="modal-header bg-danger text-white">
+                                <h5 class="modal-title text-white" id="confirmCursoLabel-@curso.Id">Confirmar Eliminación</h5>
+                                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                            </div>
+                            <div class="modal-body">
+                                ¿Estás seguro que querés eliminar el curso <strong>@curso.Nombre</strong>? Esta acción no se puede deshacer.
+                            </div>
+                            <div class="modal-footer">
+                                <button type="button" class="btn btn-outline-dark" data-bs-dismiss="modal">Cancelar</button>
+                                @using (Html.BeginForm("EliminarCursoConfirmado", "GestionAcademica", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    @Html.Hidden("id", curso.Id)
+                                    <button type="submit" class="btn btn-outline-danger">Eliminar</button>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+

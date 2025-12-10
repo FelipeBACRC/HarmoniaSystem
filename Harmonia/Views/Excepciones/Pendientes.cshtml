@@ -1,0 +1,49 @@
+﻿@model IEnumerable<Harmonia.Models.SolicitudExcepcionListItemVM>
+@{
+    ViewBag.Title = "Solicitudes pendientes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h3>Solicitudes de excepción pendientes</h3>
+    <hr />
+
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>Estudiante</th>
+                <th>Curso</th>
+                <th>Fecha clase</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th style="width:160px;"></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var s in Model)
+            {
+                <tr>
+                    <td>@s.Estudiante</td>
+                    <td>@s.Curso</td>
+                    <td>@s.FechaClase.ToString("yyyy-MM-dd")</td>
+                    <td>@s.Tipo</td>
+                    <td>@s.Estado</td>
+                    <td>
+                        @using (Html.BeginForm("Aprobar", "Excepciones", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <button type="submit" class="btn btn-sm btn-success me-1">Aprobar</button>
+                        }
+                        @using (Html.BeginForm("Rechazar", "Excepciones", FormMethod.Post))
+                        {
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="id" value="@s.Id" />
+                            <button type="submit" class="btn btn-sm btn-danger">Rechazar</button>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

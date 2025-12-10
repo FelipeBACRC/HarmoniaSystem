@@ -1,0 +1,47 @@
+@model Harmonia.Models.EvaluacionDocenteFormularioVM
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label class="form-label" for="Titulo">T&iacute;tulo</label>
+        @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", maxlength = "150", placeholder = "Nombre interno del formulario" })
+        @Html.ValidationMessageFor(m => m.Titulo, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="UrlFormulario">URL de Google Forms</label>
+        @Html.TextBoxFor(m => m.UrlFormulario, new { @class = "form-control", maxlength = "500", placeholder = "https://docs.google.com/forms/...", type = "url" })
+        @Html.ValidationMessageFor(m => m.UrlFormulario, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-12">
+        <label class="form-label" for="Descripcion">Descripci&oacute;n (opcional)</label>
+        @Html.TextAreaFor(m => m.Descripcion, 3, 10, new { @class = "form-control", maxlength = "500", placeholder = "Texto breve que ver&aacute;n los estudiantes al ingresar." })
+        @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="FechaInicio">Fecha de inicio</label>
+        @Html.TextBoxFor(m => m.FechaInicio, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(m => m.FechaInicio, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-6">
+        <label class="form-label" for="FechaFin">Fecha de finalizaci&oacute;n</label>
+        @Html.TextBoxFor(m => m.FechaFin, "{0:yyyy-MM-ddTHH:mm}", new { @class = "form-control", type = "datetime-local" })
+        @Html.ValidationMessageFor(m => m.FechaFin, "", new { @class = "text-danger" })
+    </div>
+    <div class="col-md-4">
+        <div class="form-check mt-4 pt-2">
+            @Html.CheckBoxFor(m => m.MostrarComoIframe, new { @class = "form-check-input", id = "MostrarComoIframe" })
+            <label class="form-check-label" for="MostrarComoIframe">Mostrar embebido</label>
+        </div>
+        <small class="text-muted">Si est&aacute; activo, se mostrar&aacute; dentro de la p&aacute;gina usando un iframe (Google Forms soporta esta opci&oacute;n).</small>
+    </div>
+    <div class="col-md-4">
+        <div class="form-check mt-4 pt-2">
+            @Html.CheckBoxFor(m => m.Publicado, new { @class = "form-check-input", id = "Publicado" })
+            <label class="form-check-label" for="Publicado">Publicar al guardar</label>
+        </div>
+        <small class="text-muted">Adem&aacute;s de estar publicado, el formulario debe estar dentro del rango de fechas para mostrarse a estudiantes.</small>
+    </div>
+</div>
+
+<div class="alert alert-info mt-4">
+    <strong>Tip:</strong> en Google Forms abre <em>Enviar &gt; &lt;&gt;</em> para copiar el enlace de inserci&oacute;n. Si prefieres mantenerlo fuera del sitio deja desmarcada la opci&oacute;n de iframe y se mostrar&aacute; un bot&oacute;n que abre la encuesta en otra pesta&ntilde;a.
+</div>

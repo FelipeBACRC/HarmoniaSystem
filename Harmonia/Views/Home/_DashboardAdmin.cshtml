@@ -1,0 +1,153 @@
+﻿@model Harmonia.Models.DashboardAdminVM
+
+<!-- KPI CARDS -->
+<div class="row">
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h5>Total Estudiantes</h5>
+            <h2>@Model.TotalEstudiantes</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h5>Profesores Activos</h5>
+            <h2>@Model.TotalProfesores</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h5>Cursos Activos</h5>
+            <h2>@Model.CursosActivos</h2>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card shadow-sm p-3 text-center">
+            <h5>Promedio General</h5>
+            <h2>@Model.PromedioGeneral.ToString("F1")</h2>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="row mt-4">
+    <!-- PASTEL -->
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm" style="height:600px; margin:auto;">
+            <h5 class="text-center">Distribución de Cursos</h5>
+            <div style="position: relative; height: 100%;">
+                <canvas id="chartNiveles"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRAS -->
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm" style="height:600px; margin:auto;">
+            <h5 class="text-center">Promedio por Curso</h5>
+            <div style="position: relative; height: 100%;">
+                <canvas id="chartPromediosCursos"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- LÍNEAS -->
+    <div class="col-md-12">
+        <div class="card p-3 shadow-sm mb-4" style="height:400px; margin:auto;">
+            <h5 class="text-center">Asistencias por Mes</h5>
+            <div style="position: relative; height: 100%;">
+                <canvas id="chartAsistencias"></canvas>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+
+        @if (Model != null)
+        {
+            // === PASTEL ===
+            <text>
+            var ctxPie = document.getElementById("chartNiveles").getContext("2d");
+            new Chart(ctxPie, {
+                type: 'pie',
+                data: {
+                    labels: @Html.Raw(Json.Encode(Model.LabelsNiveles)),
+                    datasets: [{
+                        data: @Html.Raw(Json.Encode(Model.DataNiveles)),
+                        backgroundColor: ['#4e79a7', '#f28e2b']
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false
+                }
+            });
+            </text>
+
+            // === BARRAS ===
+            <text>
+            var ctxBar = document.getElementById("chartPromediosCursos").getContext("2d");
+            new Chart(ctxBar, {
+                type: 'bar',
+                data: {
+                    labels: @Html.Raw(Json.Encode(Model.CursosLabels)),
+                    datasets: [{
+                        label: 'Promedio',
+                        data: @Html.Raw(Json.Encode(Model.CursosPromedios)),
+                        backgroundColor: '#4e79a7'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+            </text>
+
+            // === LÍNEAS ===
+            <text>
+            var ctxLine = document.getElementById("chartAsistencias").getContext("2d");
+            new Chart(ctxLine, {
+                type: 'line',
+                data: {
+                    labels: @Html.Raw(Json.Encode(Model.AsistenciasLabels)),
+                    datasets: [{
+                        label: 'Asistencias',
+                        data: @Html.Raw(Json.Encode(Model.AsistenciasData)),
+                        tension: 0.3,
+                        borderColor: '#f28e2b',
+                        backgroundColor: '#f28e2b33',
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+            </text>
+        }
+    });
+</script>
+

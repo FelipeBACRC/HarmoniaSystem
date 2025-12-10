@@ -1,0 +1,68 @@
+﻿@model IEnumerable<Harmonia.Models.MetodoPagoModel>
+@{
+    ViewBag.Title = "Administrar Métodos de Pago";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container mt-4">
+        <h2 class="text-lg-center mb-3">Gestión de Métodos de Pago</h2>
+
+        <div class="d-flex justify-content-end mb-2">
+            <a href="@Url.Action("CrearMetodoPago", "MetodoPago")" class="btn btn-primary">
+                <i class="fa fa-plus"></i> Crear Método de Pago
+            </a>
+        </div>
+
+                <table id="tablaMetodosPago" class="table table-bordered text-center display">
+                    <thead>
+                        <tr>
+                            <th>Imagen</th>
+                            <th>Nombre</th>
+                            <th>Descripción</th>
+                            <th>Activo</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var item in Model)
+                        {
+                            <tr>
+                                <td>
+                                    @if (!string.IsNullOrEmpty(item.Imagen))
+                                    {
+                                        <img src="@item.Imagen" style="width:70px; height:70px; object-fit:contain;" />
+                                    }
+                                    else
+                                    {
+                                        <span class="text-muted">Sin imagen</span>
+                                    }
+                                </td>
+
+                                <td>@item.Nombre</td>
+                                <td>@item.Descripcion</td>
+
+                                <td>
+                                    @(item.Activo
+                                        ? Html.Raw("<span class='badge bg-success'>Activo</span>")
+                                        : Html.Raw("<span class='badge bg-danger'>Inactivo</span>"))
+                                </td>
+
+                                <td>
+                                    <a href="@Url.Action("EditarMetodoPago", "MetodoPago", new { id = item.Id })"
+                                       class="btn btn-sm btn-outline-primary">
+                                        <i class="fa fa-edit"></i>
+                                    </a>
+                                    <a href="@Url.Action("EliminarMetodoPago", "MetodoPago", new { id = item.Id })"
+                                       class="btn btn-sm btn-outline-danger"
+                                       onclick="return confirm('¿Seguro que desea eliminar este método de pago?')">
+                                        <i class="fa fa-trash"></i>
+                                    </a>
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+</main>

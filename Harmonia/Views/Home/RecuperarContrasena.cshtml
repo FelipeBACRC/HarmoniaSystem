@@ -1,0 +1,78 @@
+﻿@model Harmonia.Models.Autenticacion
+
+@{
+    Layout = "~/Views/Shared/_LayoutExterno.cshtml";
+}
+<main>
+    <div class="auth-wrapper d-flex no-block justify-content-center align-items-center" style="background: url( /Images/bg-secondary.png) no-repeat;">
+
+        <div class="auth-box p-5 shadow-lg rounded-4" style="background-color: rgba(255,255,255,0.95); max-width: 420px; width: 100%;">
+
+            <div class="text-center mb-4">
+                <img src="~/Images/logo-academia-png-100.png" alt="logo de la Academia" class="mb-3" style="max-width: 120px;">
+                <h4 class="font-weight-bold mb-1">Recuperar Contraseña</h4>
+                <p class="text-muted small">Ingrese su correo electrónico y se le enviarán las instrucciones.</p>
+            </div>
+
+            @using (Html.BeginForm("RecuperarContrasena", "Home", FormMethod.Post, new { @class = "form-horizontal m-t-20" }))
+            {
+                @Html.AntiForgeryToken()
+
+                if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+                {
+                    <div class="alert alert-danger" role="alert">
+                        @ViewBag.Mensaje
+                    </div>
+                }
+
+                <div class="mb-3">
+                    <div class="input-group">
+                        <span class="input-group-text bg-light border-end-0" id="basic-addon1">
+                            <i class="ti-email"></i>
+                        </span>
+                        @Html.TextBoxFor(x => x.Correo, new
+                        {
+                            @type = "email",
+                            @class = "form-control border-start-0",
+                            @placeholder = "Correo Electrónico",
+                            @aria_describedby = "basic-addon1"
+                        })
+                    </div>
+                </div>
+
+                <div class="form-group text-center">
+                    <div class="col-xs-12 p-b-20">
+                        <button class="btn btn-block btn-lg btn-ora" type="submit">Procesar</button>
+                    </div>
+                </div>
+
+                <div class="text-center">
+                    <small class="text-muted">
+                        Si ya tienes una cuenta,
+                        <a href="@Url.Action("Index","Home")" class="text-info fw-bold">Iniciar Sesión</a>
+                    </small>
+                </div>
+            }
+        </div>
+
+    </div>
+    <div class="modal fade" id="RecuperarExitosoModal" tabindex="-1" role="dialog" aria-labelledby="RecuperarExitosoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="RecuperaroExitosoLabel">Recuperación Exitosa</h5>
+                    <button type="button" class="close" data-bs-dismiss="modal" aria-label="Cerrar">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body text-center">
+                    Contraseña Enviada
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">Cerrar</button>
+                </div>
+            </div>
+        </div>
+    </div>
+   
+</main>

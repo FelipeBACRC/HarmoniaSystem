@@ -1,0 +1,23 @@
+﻿@model Harmonia.Models.DashboardModel
+@{
+    ViewBag.Title = "Home Page";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container mt-4">
+
+    @if (Model.IdRol == 1)
+    {
+        @Html.Partial("_DashboardAdmin", Model.Admin)
+    }
+    else if (Model.IdRol == 2)
+    {
+        @Html.Partial("_DashboardEstudiante", Model.Estudiante)
+
+    }
+    else if (Model.IdRol == 3)
+    {
+        @Html.Partial("_DashboardProfesor", Model.Profesor)
+    }
+
+</div>

@@ -1,0 +1,52 @@
+﻿@model Harmonia.Models.CalificacionViewModel
+
+@{
+    ViewBag.Title = "Mis Calificaciones";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <div class="card shadow-sm">
+        <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
+            <h4 class="mb-0 text-white">@Model.Curso.Nombre</h4>
+        </div>
+
+        <div class="card-body">
+            <div class="mb-3">
+                <strong>Promedio actual:</strong>
+                <span class="badge bg-dark fs-6">@Model.Calificaciones.Average(c => c.Nota).ToString("0.0")</span>
+            </div>
+
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Nota</th>
+                        <th>Estado</th>
+                        <th>Retroalimentación</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var cal in Model.Calificaciones)
+                    {
+                        var estadoTexto = cal.Nota >= 70 ? "Logrado" : "En proceso";
+                        var estadoClase = cal.Nota >= 70 ? "bg-success" : "bg-warning";
+
+                        <tr>
+                            <td>@cal.Nota</td>
+                            <td class="text-center">
+                                <span class="badge @estadoClase">@estadoTexto</span>
+                            </td>
+                            <td>@cal.Retroalimentacion</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="text-end mt-4">
+                <a href="@Url.Action("CursoInformacionEstudiante", "Estudiante", new { id = Model.Curso.Id })" class="btn btn-outline-dark">
+                    Volver al curso
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

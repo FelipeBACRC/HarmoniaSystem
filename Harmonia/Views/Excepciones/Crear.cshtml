@@ -1,0 +1,41 @@
+﻿@model Harmonia.Models.SolicitudExcepcionCreateVM
+@{
+    ViewBag.Title = "Solicitud de excepción";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-4">
+    <h3 class="mb-3">Solicitar cancelación por excepción – @Model.CursoNombre</h3>
+    <hr />
+
+    @using (Html.BeginForm("Crear", "Excepciones", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.CursoId)
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.FechaClase)
+            @Html.TextBoxFor(m => m.FechaClase, "{0:yyyy-MM-dd}", new { @class = "form-control", type = "date" })
+            @Html.ValidationMessageFor(m => m.FechaClase)
+        </div>
+
+        <div class="mb-3">
+            <label>Horario (opcional)</label>
+            @Html.DropDownListFor(m => m.HorarioId, new SelectList(Model.Horarios, "Value", "Text"), "-- Seleccione --", new { @class = "form-select" })
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.TipoExcepcionId, "Motivo")
+            @Html.DropDownListFor(m => m.TipoExcepcionId, new SelectList(Model.Tipos, "Value", "Text"), "-- Seleccione --", new { @class = "form-select", required = "required" })
+            @Html.ValidationMessageFor(m => m.TipoExcepcionId)
+        </div>
+
+        <div class="mb-3">
+            @Html.LabelFor(m => m.MotivoTexto, "Detalle adicional (opcional)")
+            @Html.TextAreaFor(m => m.MotivoTexto, 4, 60, new { @class = "form-control", placeholder = "Cuéntanos brevemente" })
+        </div>
+
+        <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+        <a href="@Url.Action("MisMatriculas","Matriculas")" class="btn btn-secondary ms-2">Volver</a>
+    }
+</div>

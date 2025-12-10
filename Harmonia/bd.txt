@@ -1,0 +1,288 @@
+USE master;
+GO
+
+-- 🔄 Elimina la base de datos si ya existe
+IF DB_ID('HarmoniaDB') IS NOT NULL
+    DROP DATABASE HarmoniaDB;
+GO
+
+-- 🏗️ Crea la base de datos (sin ruta fija para evitar errores de permisos)
+CREATE DATABASE HarmoniaDB;
+GO
+
+-- 📦 Usa la base de datos
+USE HarmoniaDB;
+GO
+
+-- ===============================
+-- 📋 TABLAS
+-- ===============================
+
+-- Tabla: Rol
+CREATE TABLE Rol (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(20) NOT NULL,
+    Descripcion VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: Usuario
+CREATE TABLE Usuario (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(100) NOT NULL,
+    Apellido VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Direccion VARCHAR(150) NULL,
+    Telefono VARCHAR(20) NULL,
+    Contrasena VARCHAR(100) NOT NULL,
+    RolId INT NOT NULL,
+    EstadoUsuario BIT NOT NULL DEFAULT 1,
+    FOREIGN KEY (RolId) REFERENCES Rol(Id)
+);
+GO
+
+-- Tabla: Profesor (hereda de Usuario)
+CREATE TABLE Profesor (
+    Id INT NOT NULL PRIMARY KEY,
+    FOREIGN KEY (Id) REFERENCES Usuario(Id)
+);
+GO
+
+-- Tabla: Aula
+CREATE TABLE Aula (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: DiaSemana
+CREATE TABLE DiaSemana (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NombreDia VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: HorarioCurso (catálogo de horas)
+CREATE TABLE HorarioCurso (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Horario VARCHAR(100) NOT NULL
+);
+GO
+
+-- Tabla: Curso
+CREATE TABLE Curso (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(100) NOT NULL,
+    ProfesorId INT NOT NULL,
+    RequiereInstrumento BIT NOT NULL,
+    ImagenRuta NVARCHAR(255) NULL,
+    FOREIGN KEY (ProfesorId) REFERENCES Usuario(Id)
+);
+GO
+
+-- Tabla: Horario
+CREATE TABLE Horario (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    CursoId INT NOT NULL,
+    AulaId INT NOT NULL,
+    DiaId INT NOT NULL,
+    HoraId INT NULL,
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id),
+    FOREIGN KEY (AulaId) REFERENCES Aula(Id),
+    FOREIGN KEY (DiaId) REFERENCES DiaSemana(Id),
+    FOREIGN KEY (HoraId) REFERENCES HorarioCurso(Id)
+);
+GO
+
+-- Tabla: EstadoAsistencia
+CREATE TABLE EstadoAsistencia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NombreEstado VARCHAR(20) NOT NULL
+);
+GO
+
+-- Tabla: Asistencia
+CREATE TABLE Asistencia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    HorarioId INT NOT NULL,
+    EstadoId INT NOT NULL,
+    NumeroClase INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id),
+    FOREIGN KEY (EstadoId) REFERENCES EstadoAsistencia(Id)
+);
+GO
+
+-- Tabla: Materia
+CREATE TABLE Materia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(100) NOT NULL,
+    Descripcion NVARCHAR(MAX) NULL,
+    Tipo NVARCHAR(50) NOT NULL,
+    Activa BIT NOT NULL DEFAULT 1
+);
+GO
+
+-- Tabla: Matricula
+CREATE TABLE Matricula (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    CursoId INT NOT NULL,
+    FechaMatricula DATE NOT NULL,
+    HorarioId INT NOT NULL,
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id)
+);
+GO
+
+-- Tabla: SolicitudReposicion
+CREATE TABLE SolicitudReposicion (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    HorarioId INT NOT NULL,
+    Motivo NVARCHAR(500) NOT NULL,
+    Estado VARCHAR(20) NOT NULL DEFAULT 'Enviada',
+    FechaSolicitud DATETIME NOT NULL DEFAULT GETDATE(),
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id)
+);
+GO
+
+CREATE TABLE Calificacion (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    CursoId INT NOT NULL,
+    Nota  INT NOT NULL,
+    Estado BIT NOT NULL DEFAULT 1,
+    Retroalimentacion NVARCHAR(500) NULL,
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id),
+);
+GO
+
+-- 1) Catálogo de motivos predefinidos
+IF OBJECT_ID('dbo.TipoExcepcion','U') IS NULL
+BEGIN
+  CREATE TABLE dbo.TipoExcepcion(
+    Id INT IDENTITY PRIMARY KEY,
+    Nombre VARCHAR(100) NOT NULL,
+    Activa BIT NOT NULL DEFAULT(1)
+  );
+
+  INSERT dbo.TipoExcepcion(Nombre) VALUES
+  ('Enfermedad'),('Trabajo'),('Cita médica'),('Fuerza mayor'),('Otro');
+END
+GO
+
+-- 2) Solicitud del estudiante para cancelar por excepción
+IF OBJECT_ID('dbo.SolicitudExcepcion','U') IS NULL
+BEGIN
+  CREATE TABLE dbo.SolicitudExcepcion(
+    Id INT IDENTITY PRIMARY KEY,
+    EstudianteId INT NOT NULL,           -- Usuario.Id (Rol=2)
+    CursoId INT NOT NULL,                -- Curso.Id
+    HorarioId INT NULL,                  -- Horario.Id (opcional)
+    FechaClase DATE NOT NULL,            -- Fecha específica a cancelar
+    TipoExcepcionId INT NOT NULL,        -- FK TipoExcepcion
+    Motivo NVARCHAR(500) NULL,           -- Texto libre adicional
+    Estado VARCHAR(15) NOT NULL DEFAULT('Pendiente'), -- Pendiente/Aprobada/Rechazada
+    FechaSolicitud DATETIME NOT NULL DEFAULT(GETDATE()),
+    RevisadoPorId INT NULL,              -- Usuario.Id (Admin o Profe)
+    FechaRespuesta DATETIME NULL,
+    ComentarioRespuesta NVARCHAR(500) NULL
+  );
+
+  -- FKs
+  ALTER TABLE dbo.SolicitudExcepcion
+    ADD CONSTRAINT FK_SolExc_Estudiante FOREIGN KEY (EstudianteId) REFERENCES dbo.Usuario(Id),
+        CONSTRAINT FK_SolExc_Curso      FOREIGN KEY (CursoId)      REFERENCES dbo.Curso(Id),
+        CONSTRAINT FK_SolExc_Horario    FOREIGN KEY (HorarioId)    REFERENCES dbo.Horario(Id),
+        CONSTRAINT FK_SolExc_Tipo       FOREIGN KEY (TipoExcepcionId) REFERENCES dbo.TipoExcepcion(Id),
+        CONSTRAINT FK_SolExc_Reviewer   FOREIGN KEY (RevisadoPorId) REFERENCES dbo.Usuario(Id);
+
+  -- Índices útiles
+  CREATE INDEX IX_SolExc_Estudiante_Fecha ON dbo.SolicitudExcepcion(EstudianteId, FechaClase);
+  CREATE INDEX IX_SolExc_Curso_Estado     ON dbo.SolicitudExcepcion(CursoId, Estado);
+END
+GO
+
+-- Tabla: TrabajoClase (lo que sube el profesor)
+CREATE TABLE TrabajoClase (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    CursoId INT NOT NULL,
+    NumeroClase INT NOT NULL,
+    Titulo NVARCHAR(200),
+    Descripcion NVARCHAR(MAX),
+    FechaPublicacion DATETIME DEFAULT GETDATE(),
+    FechaEntrega DATETIME,
+    ArchivoRuta NVARCHAR(300) NULL, -- si el profe adjunta algo
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id)
+);
+GO
+
+-- Tabla: EntregaEstudiante (lo que sube el estudiante)
+CREATE TABLE EntregaEstudiante (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    TrabajoId INT NOT NULL,
+    EstudianteId INT NOT NULL,
+    FechaEntrega DATETIME DEFAULT GETDATE(),
+    ArchivoRuta NVARCHAR(300),
+    FOREIGN KEY (TrabajoId) REFERENCES TrabajoClase(Id),
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id)
+);
+GO
+--------------------------------------------------------------------------------------------
+
+insert into dbo.DiaSemana (NombreDia) values ('Lunes');
+insert into dbo.DiaSemana (NombreDia) values ('Martes');
+insert into dbo.DiaSemana (NombreDia) values ('Miércoles');
+insert into dbo.DiaSemana (NombreDia) values ('Jueves');
+insert into dbo.DiaSemana (NombreDia) values ('Viernes');
+insert into dbo.DiaSemana (NombreDia) values ('Sábado');
+insert into dbo.DiaSemana (NombreDia) values ('Domingo');
+
+INSERT INTO HorarioCurso (Horario)
+VALUES
+('07:00 AM - 08:00 AM'),
+('08:00 AM - 09:00 AM'),
+('09:00 AM - 10:00 AM'),
+('10:00 AM - 11:00 AM'),
+('11:00 AM - 12:00 PM'),
+('01:00 PM - 02:00 PM'),
+('02:00 PM - 03:00 PM'),
+('03:00 PM - 04:00 PM'),
+('04:00 PM - 05:00 PM'),
+('05:00 PM - 06:00 PM');
+GO
+
+USE HarmoniaDB;
+GO
+
+-- Insertar Roles
+INSERT INTO Rol (Nombre, Descripcion) VALUES
+('Administrador', 'Acceso total'),
+('Estudiante', 'Acceso estudiante'),
+('Profesor', 'Acceso profesor');
+GO
+
+-- Crear Usuario Admin
+INSERT INTO Usuario (Nombre, Apellido, Email, Direccion, Telefono, Contrasena, RolId, EstadoUsuario)
+VALUES ('Admin', 'Harmonia', 'harmonia@mail.com', 'Harmonia', '88888888', 'Administrador123', 1, 1);
+GO
+
+INSERT INTO Aula (Nombre)
+VALUES
+('101'),
+('102'),
+('103'),
+('Virtual'),
+('LAB1'),
+('LAB2');
+GO
+
+insert into EstadoAsistencia (NombreEstado) values ('Presente');
+insert into EstadoAsistencia (NombreEstado) values ('Ausente');
+
+ALTER TABLE Curso ADD Activo BIT NOT NULL DEFAULT 1;

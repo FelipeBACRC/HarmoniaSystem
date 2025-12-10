@@ -1,0 +1,57 @@
+﻿@model List<Harmonia.Models.CursoModel>
+
+@{
+    ViewBag.Title = "Consultar Mis Cursos Asignados";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="container pt-5 pb-3">
+        <div class="text-center mb-5">
+            <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Cursos</h5>
+            <h1>Mis Cursos Asignados</h1>
+        </div>
+
+        <div class="row">
+            @foreach (var curso in Model)
+            {
+                var primerHorario = curso.Horarios.FirstOrDefault();
+
+                <div class="col-lg-5 col-md-6 mb-4">
+                    <div class="rounded overflow-hidden mb-2 shadow-sm border border-light">
+                        <img class="img-fluid" src="@(curso.ImagenRuta ?? "~/Images/Home/course-4.jpg")" alt="">
+                        <div class="bg-secondary1 p-4">
+                            <div class="d-flex justify-content-between mb-3">
+                                <small class="m-0">
+                                    <i class="fa fa-map-marker text-primary mr-2"></i>
+                                    @(primerHorario?.AulaNombre ?? "Sin aula")
+                                </small>
+                                <small class="m-0">
+                                    <i class="fa fa-users text-primary mr-2"></i>
+                                    @curso.TotalEstudiantes estudiante(s)
+                                </small>
+                                <small class="m-0">
+                                    <i class="far fa-clock text-primary mr-2"></i>
+                                    @(primerHorario?.HoraDescripcion ?? "Sin horario")
+                                </small>
+                            </div>
+
+                            <a class="h5 d-block mb-3 text-center text-decoration-none" href="@Url.Action("CursoInformacion", "Cursos", new { id = curso.Id })">
+                                @curso.Nombre
+                            </a>
+
+                            <div class="border-top mt-4 pt-3">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <h6 class="m-0">
+                                        <i class="fa fa-calendar text-primary mr-2"></i>
+                                        @(primerHorario?.DiaNombre ?? "Sin día asignado")
+                                    </h6>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+    </div>
+</div>

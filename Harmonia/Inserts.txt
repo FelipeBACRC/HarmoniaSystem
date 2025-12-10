@@ -1,0 +1,207 @@
+USE master;
+GO
+
+-- 🔄 Elimina la base de datos si ya existe
+IF DB_ID('HarmoniaDB') IS NOT NULL
+    DROP DATABASE HarmoniaDB;
+GO
+
+-- 🏗️ Crea la base de datos (sin ruta fija para evitar errores de permisos)
+CREATE DATABASE HarmoniaDB;
+GO
+
+-- 📦 Usa la base de datos
+USE HarmoniaDB;
+GO
+
+-- ===============================
+-- 📋 TABLAS
+-- ===============================
+
+-- Tabla: Rol
+CREATE TABLE Rol (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(20) NOT NULL,
+    Descripcion VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: Usuario
+CREATE TABLE Usuario (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(100) NOT NULL,
+    Apellido VARCHAR(100) NOT NULL,
+    Email VARCHAR(100) NOT NULL,
+    Direccion VARCHAR(150) NULL,
+    Telefono VARCHAR(20) NULL,
+    Contrasena VARCHAR(100) NOT NULL,
+    RolId INT NOT NULL,
+    EstadoUsuario BIT NOT NULL DEFAULT 1,
+    FOREIGN KEY (RolId) REFERENCES Rol(Id)
+);
+GO
+
+-- Tabla: Profesor (hereda de Usuario)
+CREATE TABLE Profesor (
+    Id INT NOT NULL PRIMARY KEY,
+    FOREIGN KEY (Id) REFERENCES Usuario(Id)
+);
+GO
+
+-- Tabla: Estudiante (hereda de Usuario)
+CREATE TABLE Estudiante (
+    Id INT NOT NULL PRIMARY KEY,
+    FOREIGN KEY (Id) REFERENCES Usuario(Id)
+);
+GO
+
+-- Tabla: Aula
+CREATE TABLE Aula (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: DiaSemana
+CREATE TABLE DiaSemana (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NombreDia VARCHAR(50) NOT NULL
+);
+GO
+
+-- Tabla: HorarioCurso (catálogo de horas)
+CREATE TABLE HorarioCurso (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Horario VARCHAR(100) NOT NULL
+);
+GO
+
+-- Tabla: Curso
+CREATE TABLE Curso (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre VARCHAR(100) NOT NULL,
+    ProfesorId INT NOT NULL,
+    RequiereInstrumento BIT NOT NULL,
+    ImagenRuta NVARCHAR(255) NULL,
+    FOREIGN KEY (ProfesorId) REFERENCES Usuario(Id)
+);
+GO
+
+-- Tabla: Horario
+CREATE TABLE Horario (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    CursoId INT NOT NULL,
+    AulaId INT NOT NULL,
+    DiaId INT NOT NULL,
+    HoraId INT NULL,
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id),
+    FOREIGN KEY (AulaId) REFERENCES Aula(Id),
+    FOREIGN KEY (DiaId) REFERENCES DiaSemana(Id),
+    FOREIGN KEY (HoraId) REFERENCES HorarioCurso(Id)
+);
+GO
+
+-- Tabla: EstadoAsistencia
+CREATE TABLE EstadoAsistencia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    NombreEstado VARCHAR(20) NOT NULL
+);
+GO
+
+-- Tabla: Asistencia
+CREATE TABLE Asistencia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    HorarioId INT NOT NULL,
+    EstadoId INT NOT NULL,
+    NumeroClase INT NOT NULL DEFAULT 1,
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id),
+    FOREIGN KEY (EstadoId) REFERENCES EstadoAsistencia(Id)
+);
+GO
+
+-- Tabla: Materia
+CREATE TABLE Materia (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    Nombre NVARCHAR(100) NOT NULL,
+    Descripcion NVARCHAR(MAX) NULL,
+    Tipo NVARCHAR(50) NOT NULL,
+    Activa BIT NOT NULL DEFAULT 1
+);
+GO
+
+-- Tabla: Matricula
+CREATE TABLE Matricula (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    CursoId INT NOT NULL,
+    FechaMatricula DATE NOT NULL,
+    HorarioId INT NOT NULL,
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (CursoId) REFERENCES Curso(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id)
+);
+GO
+
+-- Tabla: SolicitudReposicion
+CREATE TABLE SolicitudReposicion (
+    Id INT IDENTITY(1,1) PRIMARY KEY,
+    EstudianteId INT NOT NULL,
+    HorarioId INT NOT NULL,
+    Motivo NVARCHAR(500) NOT NULL,
+    Estado VARCHAR(20) NOT NULL DEFAULT 'Enviada',
+    FechaSolicitud DATETIME NOT NULL DEFAULT GETDATE(),
+    FOREIGN KEY (EstudianteId) REFERENCES Usuario(Id),
+    FOREIGN KEY (HorarioId) REFERENCES Horario(Id)
+);
+GO
+
+
+--------------------------------------------------------------------------------------------
+insert into dbo.DiaSemana (NombreDia) values ('Lunes');
+insert into dbo.DiaSemana (NombreDia) values ('Martes');
+insert into dbo.DiaSemana (NombreDia) values ('Miércoles');
+insert into dbo.DiaSemana (NombreDia) values ('Jueves');
+insert into dbo.DiaSemana (NombreDia) values ('Viernes');
+insert into dbo.DiaSemana (NombreDia) values ('Sábado');
+insert into dbo.DiaSemana (NombreDia) values ('Domingo');
+
+INSERT INTO HorarioCurso (Horario)
+VALUES
+('07:00 AM - 08:00 AM'),
+('08:00 AM - 09:00 AM'),
+('09:00 AM - 10:00 AM'),
+('10:00 AM - 11:00 AM'),
+('11:00 AM - 12:00 PM'),
+('01:00 PM - 02:00 PM'),
+('02:00 PM - 03:00 PM'),
+('03:00 PM - 04:00 PM'),
+('04:00 PM - 05:00 PM'),
+('05:00 PM - 06:00 PM');
+GO
+
+USE HarmoniaDB;
+GO
+
+-- Insertar Roles
+INSERT INTO Rol (Nombre, Descripcion) VALUES
+('Administrador', 'Acceso total'),
+('Estudiante', 'Acceso estudiante'),
+('Profesor', 'Acceso profesor');
+GO
+
+-- Crear Usuario Admin
+INSERT INTO Usuario (Nombre, Apellido, Email, Direccion, Telefono, Contrasena, RolId, EstadoUsuario)
+VALUES ('Admin', 'Harmonia', 'harmonia@mail.com', 'Harmonia', '88888888', 'Administrador123', 1, 1);
+GO
+
+INSERT INTO Aula (Nombre)
+VALUES
+('101'),
+('102'),
+('103'),
+('Virtual'),
+('LAB1'),
+('LAB2');
+GO

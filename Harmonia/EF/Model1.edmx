@@ -1,0 +1,1691 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="HarmoniaDBModel.Store" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Asistencia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="HorarioId" Type="int" Nullable="false" />
+          <Property Name="EstadoId" Type="int" Nullable="false" />
+          <Property Name="NumeroClase" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Aula">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Calificacion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="CursoId" Type="int" Nullable="false" />
+          <Property Name="Nota" Type="int" Nullable="false" />
+          <Property Name="Estado" Type="bit" Nullable="false" />
+          <Property Name="Retroalimentacion" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="Curso">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="ProfesorId" Type="int" Nullable="false" />
+          <Property Name="RequiereInstrumento" Type="bit" Nullable="false" />
+          <Property Name="ImagenRuta" Type="nvarchar" MaxLength="255" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="DiaSemana">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreDia" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EntregaEstudiante">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="TrabajoId" Type="int" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="FechaEntrega" Type="datetime" />
+          <Property Name="ArchivoRuta" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <EntityType Name="EstadoAsistencia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="NombreEstado" Type="varchar" MaxLength="20" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Estudiante">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="EvaluacionDocente">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Titulo" Type="nvarchar" MaxLength="150" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="500" />
+          <Property Name="UrlFormulario" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="FechaInicio" Type="datetime" Nullable="false" />
+          <Property Name="FechaFin" Type="datetime" Nullable="false" />
+          <Property Name="Publicado" Type="bit" Nullable="false" />
+          <Property Name="MostrarComoIframe" Type="bit" Nullable="false" />
+          <Property Name="CreadoPorId" Type="int" Nullable="false" />
+          <Property Name="FechaCreacion" Type="datetime" Nullable="false" />
+          <Property Name="ModificadoPorId" Type="int" />
+          <Property Name="FechaModificacion" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Horario">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CursoId" Type="int" Nullable="false" />
+          <Property Name="AulaId" Type="int" Nullable="false" />
+          <Property Name="DiaId" Type="int" Nullable="false" />
+          <Property Name="HoraId" Type="int" />
+        </EntityType>
+        <EntityType Name="HorarioCurso">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Horario" Type="varchar" MaxLength="100" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Materia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar(max)" />
+          <Property Name="Tipo" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Activa" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Matricula">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="CursoId" Type="int" Nullable="false" />
+          <Property Name="FechaMatricula" Type="date" Nullable="false" />
+          <Property Name="HorarioId" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="MetodoPago">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="nvarchar" MaxLength="100" Nullable="false" />
+          <Property Name="Descripcion" Type="nvarchar" MaxLength="300" />
+          <Property Name="Activo" Type="bit" Nullable="false" />
+          <Property Name="ImagenUrl" Type="nvarchar" MaxLength="300" />
+        </EntityType>
+        <EntityType Name="Profesor">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="Descripcion" Type="varchar" MaxLength="50" Nullable="false" />
+        </EntityType>
+        <EntityType Name="SolicitudExcepcion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="CursoId" Type="int" Nullable="false" />
+          <Property Name="HorarioId" Type="int" />
+          <Property Name="FechaClase" Type="date" Nullable="false" />
+          <Property Name="TipoExcepcionId" Type="int" Nullable="false" />
+          <Property Name="Motivo" Type="nvarchar" MaxLength="500" />
+          <Property Name="Estado" Type="varchar" MaxLength="15" Nullable="false" />
+          <Property Name="FechaSolicitud" Type="datetime" Nullable="false" />
+          <Property Name="RevisadoPorId" Type="int" />
+          <Property Name="FechaRespuesta" Type="datetime" />
+          <Property Name="ComentarioRespuesta" Type="nvarchar" MaxLength="500" />
+        </EntityType>
+        <EntityType Name="SolicitudReposicion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="EstudianteId" Type="int" Nullable="false" />
+          <Property Name="HorarioId" Type="int" Nullable="false" />
+          <Property Name="Motivo" Type="nvarchar" MaxLength="500" Nullable="false" />
+          <Property Name="Estado" Type="varchar" MaxLength="20" Nullable="false" />
+          <Property Name="FechaSolicitud" Type="datetime" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TipoExcepcion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Activa" Type="bit" Nullable="false" />
+        </EntityType>
+        <EntityType Name="TrabajoClase">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="CursoId" Type="int" Nullable="false" />
+          <Property Name="NumeroClase" Type="int" Nullable="false" />
+          <Property Name="Titulo" Type="nvarchar" MaxLength="200" />
+          <Property Name="Descripcion" Type="nvarchar(max)" />
+          <Property Name="FechaPublicacion" Type="datetime" />
+          <Property Name="ArchivoRuta" Type="nvarchar" MaxLength="300" />
+          <Property Name="FechaEntrega" Type="datetime" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Nombre" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Apellido" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Email" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="Direccion" Type="varchar" MaxLength="150" />
+          <Property Name="Telefono" Type="varchar" MaxLength="20" />
+          <Property Name="Contrasena" Type="varchar" MaxLength="100" Nullable="false" />
+          <Property Name="RolId" Type="int" Nullable="false" />
+          <Property Name="EstadoUsuario" Type="bit" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__Asistenci__Estad__5629CD9C">
+          <End Role="EstadoAsistencia" Type="Self.EstadoAsistencia" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoAsistencia">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="EstadoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Asistenci__Estud__5441852A">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Asistenci__Horar__5535A963">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Calificac__Curso__04E4BC85">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Calificacion" Type="Self.Calificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Calificacion">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Calificac__Estud__03F0984C">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Calificacion" Type="Self.Calificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Calificacion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Curso__ProfesorI__48CFD27E">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Curso" Type="Self.Curso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curso">
+              <PropertyRef Name="ProfesorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EntregaEs__Estud__0D7A0286">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="EntregaEstudiante" Type="Self.EntregaEstudiante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EntregaEstudiante">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EntregaEs__Traba__0C85DE4D">
+          <End Role="TrabajoClase" Type="Self.TrabajoClase" Multiplicity="1" />
+          <End Role="EntregaEstudiante" Type="Self.EntregaEstudiante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TrabajoClase">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EntregaEstudiante">
+              <PropertyRef Name="TrabajoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Estudiante__Id__403A8C7D">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Estudiante" Type="Self.Estudiante" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Estudiante">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__AulaId__4CA06362">
+          <End Role="Aula" Type="Self.Aula" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Aula">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="AulaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__CursoId__4BAC3F29">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__DiaId__4D94879B">
+          <End Role="DiaSemana" Type="Self.DiaSemana" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DiaSemana">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="DiaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__HoraId__4E88ABD4">
+          <End Role="HorarioCurso" Type="Self.HorarioCurso" Multiplicity="0..1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HorarioCurso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="HoraId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Curso__5CD6CB2B">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Estud__5BE2A6F2">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Horar__5DCAEF64">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Profesor__Id__3D5E1FD2">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Profesor" Type="Self.Profesor" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profesor">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__Estud__6E01572D">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="SolicitudReposicion" Type="Self.SolicitudReposicion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudReposicion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__Horar__6EF57B66">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="SolicitudReposicion" Type="Self.SolicitudReposicion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudReposicion">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TrabajoCl__Curso__08B54D69">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="TrabajoClase" Type="Self.TrabajoClase" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TrabajoClase">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Usuario__RolId__3A81B327">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="RolId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EvalDoc_Creador">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="EvaluacionDocente" Type="Self.EvaluacionDocente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EvaluacionDocente">
+              <PropertyRef Name="CreadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EvalDoc_Modificador">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
+          <End Role="EvaluacionDocente" Type="Self.EvaluacionDocente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EvaluacionDocente">
+              <PropertyRef Name="ModificadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Curso">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Estudiante">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Horario">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="0..1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Reviewer">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="RevisadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Tipo">
+          <End Role="TipoExcepcion" Type="Self.TipoExcepcion" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoExcepcion">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="TipoExcepcionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HarmoniaDBModelStoreContainer">
+          <EntitySet Name="Asistencia" EntityType="Self.Asistencia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Aula" EntityType="Self.Aula" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Calificacion" EntityType="Self.Calificacion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Curso" EntityType="Self.Curso" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="DiaSemana" EntityType="Self.DiaSemana" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EntregaEstudiante" EntityType="Self.EntregaEstudiante" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EstadoAsistencia" EntityType="Self.EstadoAsistencia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Estudiante" EntityType="Self.Estudiante" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="EvaluacionDocente" EntityType="Self.EvaluacionDocente" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Horario" EntityType="Self.Horario" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="HorarioCurso" EntityType="Self.HorarioCurso" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Materia" EntityType="Self.Materia" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Matricula" EntityType="Self.Matricula" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="MetodoPago" EntityType="Self.MetodoPago" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Profesor" EntityType="Self.Profesor" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SolicitudExcepcion" EntityType="Self.SolicitudExcepcion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="SolicitudReposicion" EntityType="Self.SolicitudReposicion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TipoExcepcion" EntityType="Self.TipoExcepcion" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TrabajoClase" EntityType="Self.TrabajoClase" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__Asistenci__Estad__5629CD9C" Association="Self.FK__Asistenci__Estad__5629CD9C">
+            <End Role="EstadoAsistencia" EntitySet="EstadoAsistencia" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Asistenci__Estud__5441852A" Association="Self.FK__Asistenci__Estud__5441852A">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Asistenci__Horar__5535A963" Association="Self.FK__Asistenci__Horar__5535A963">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Calificac__Curso__04E4BC85" Association="Self.FK__Calificac__Curso__04E4BC85">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Calificacion" EntitySet="Calificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Calificac__Estud__03F0984C" Association="Self.FK__Calificac__Estud__03F0984C">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Calificacion" EntitySet="Calificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Curso__ProfesorI__48CFD27E" Association="Self.FK__Curso__ProfesorI__48CFD27E">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Curso" EntitySet="Curso" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EntregaEs__Estud__0D7A0286" Association="Self.FK__EntregaEs__Estud__0D7A0286">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EntregaEstudiante" EntitySet="EntregaEstudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EntregaEs__Traba__0C85DE4D" Association="Self.FK__EntregaEs__Traba__0C85DE4D">
+            <End Role="TrabajoClase" EntitySet="TrabajoClase" />
+            <End Role="EntregaEstudiante" EntitySet="EntregaEstudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Estudiante__Id__403A8C7D" Association="Self.FK__Estudiante__Id__403A8C7D">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Estudiante" EntitySet="Estudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__AulaId__4CA06362" Association="Self.FK__Horario__AulaId__4CA06362">
+            <End Role="Aula" EntitySet="Aula" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__CursoId__4BAC3F29" Association="Self.FK__Horario__CursoId__4BAC3F29">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__DiaId__4D94879B" Association="Self.FK__Horario__DiaId__4D94879B">
+            <End Role="DiaSemana" EntitySet="DiaSemana" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__HoraId__4E88ABD4" Association="Self.FK__Horario__HoraId__4E88ABD4">
+            <End Role="HorarioCurso" EntitySet="HorarioCurso" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Curso__5CD6CB2B" Association="Self.FK__Matricula__Curso__5CD6CB2B">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Estud__5BE2A6F2" Association="Self.FK__Matricula__Estud__5BE2A6F2">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Horar__5DCAEF64" Association="Self.FK__Matricula__Horar__5DCAEF64">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Profesor__Id__3D5E1FD2" Association="Self.FK__Profesor__Id__3D5E1FD2">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Profesor" EntitySet="Profesor" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__Estud__6E01572D" Association="Self.FK__Solicitud__Estud__6E01572D">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudReposicion" EntitySet="SolicitudReposicion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__Horar__6EF57B66" Association="Self.FK__Solicitud__Horar__6EF57B66">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="SolicitudReposicion" EntitySet="SolicitudReposicion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TrabajoCl__Curso__08B54D69" Association="Self.FK__TrabajoCl__Curso__08B54D69">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="TrabajoClase" EntitySet="TrabajoClase" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Usuario__RolId__3A81B327" Association="Self.FK__Usuario__RolId__3A81B327">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EvalDoc_Creador" Association="Self.FK_EvalDoc_Creador">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EvaluacionDocente" EntitySet="EvaluacionDocente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EvalDoc_Modificador" Association="Self.FK_EvalDoc_Modificador">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EvaluacionDocente" EntitySet="EvaluacionDocente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Curso" Association="Self.FK_SolExc_Curso">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Estudiante" Association="Self.FK_SolExc_Estudiante">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Horario" Association="Self.FK_SolExc_Horario">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Reviewer" Association="Self.FK_SolExc_Reviewer">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Tipo" Association="Self.FK_SolExc_Tipo">
+            <End Role="TipoExcepcion" EntitySet="TipoExcepcion" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="HarmoniaDBModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Asistencia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="HorarioId" Type="Int32" Nullable="false" />
+          <Property Name="EstadoId" Type="Int32" Nullable="false" />
+          <Property Name="NumeroClase" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="EstadoAsistencia" Relationship="Self.FK__Asistenci__Estad__5629CD9C" FromRole="Asistencia" ToRole="EstadoAsistencia" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Asistenci__Estud__5441852A" FromRole="Asistencia" ToRole="Usuario" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Asistenci__Horar__5535A963" FromRole="Asistencia" ToRole="Horario" />
+        </EntityType>
+        <EntityType Name="Aula">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Horario__AulaId__4CA06362" FromRole="Aula" ToRole="Horario" />
+        </EntityType>
+        <EntityType Name="Calificacion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="CursoId" Type="Int32" Nullable="false" />
+          <Property Name="Nota" Type="Int32" Nullable="false" />
+          <Property Name="Estado" Type="Boolean" Nullable="false" />
+          <Property Name="Retroalimentacion" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK__Calificac__Curso__04E4BC85" FromRole="Calificacion" ToRole="Curso" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Calificac__Estud__03F0984C" FromRole="Calificacion" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Curso">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="ProfesorId" Type="Int32" Nullable="false" />
+          <Property Name="RequiereInstrumento" Type="Boolean" Nullable="false" />
+          <Property Name="ImagenRuta" Type="String" MaxLength="255" FixedLength="false" Unicode="true" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Calificacion" Relationship="Self.FK__Calificac__Curso__04E4BC85" FromRole="Curso" ToRole="Calificacion" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Curso__ProfesorI__48CFD27E" FromRole="Curso" ToRole="Usuario" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Horario__CursoId__4BAC3F29" FromRole="Curso" ToRole="Horario" />
+          <NavigationProperty Name="Matricula" Relationship="Self.FK__Matricula__Curso__5CD6CB2B" FromRole="Curso" ToRole="Matricula" />
+          <NavigationProperty Name="TrabajoClase" Relationship="Self.FK__TrabajoCl__Curso__08B54D69" FromRole="Curso" ToRole="TrabajoClase" />
+          <NavigationProperty Name="SolicitudExcepcion" Relationship="Self.FK_SolExc_Curso" FromRole="Curso" ToRole="SolicitudExcepcion" />
+        </EntityType>
+        <EntityType Name="DiaSemana">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreDia" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Horario__DiaId__4D94879B" FromRole="DiaSemana" ToRole="Horario" />
+        </EntityType>
+        <EntityType Name="EntregaEstudiante">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="TrabajoId" Type="Int32" Nullable="false" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="FechaEntrega" Type="DateTime" Precision="3" />
+          <Property Name="ArchivoRuta" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__EntregaEs__Estud__0D7A0286" FromRole="EntregaEstudiante" ToRole="Usuario" />
+          <NavigationProperty Name="TrabajoClase" Relationship="Self.FK__EntregaEs__Traba__0C85DE4D" FromRole="EntregaEstudiante" ToRole="TrabajoClase" />
+        </EntityType>
+        <EntityType Name="EstadoAsistencia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="NombreEstado" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Asistencia" Relationship="Self.FK__Asistenci__Estad__5629CD9C" FromRole="EstadoAsistencia" ToRole="Asistencia" />
+        </EntityType>
+        <EntityType Name="Estudiante">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Estudiante__Id__403A8C7D" FromRole="Estudiante" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="EvaluacionDocente">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Titulo" Type="String" MaxLength="150" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="UrlFormulario" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="FechaInicio" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="FechaFin" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="Publicado" Type="Boolean" Nullable="false" />
+          <Property Name="MostrarComoIframe" Type="Boolean" Nullable="false" />
+          <Property Name="CreadoPorId" Type="Int32" Nullable="false" />
+          <Property Name="FechaCreacion" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="ModificadoPorId" Type="Int32" />
+          <Property Name="FechaModificacion" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK_EvalDoc_Creador" FromRole="EvaluacionDocente" ToRole="Usuario" />
+          <NavigationProperty Name="Usuario1" Relationship="Self.FK_EvalDoc_Modificador" FromRole="EvaluacionDocente" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Horario">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CursoId" Type="Int32" Nullable="false" />
+          <Property Name="AulaId" Type="Int32" Nullable="false" />
+          <Property Name="DiaId" Type="Int32" Nullable="false" />
+          <Property Name="HoraId" Type="Int32" />
+          <NavigationProperty Name="Asistencia" Relationship="Self.FK__Asistenci__Horar__5535A963" FromRole="Horario" ToRole="Asistencia" />
+          <NavigationProperty Name="Aula" Relationship="Self.FK__Horario__AulaId__4CA06362" FromRole="Horario" ToRole="Aula" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK__Horario__CursoId__4BAC3F29" FromRole="Horario" ToRole="Curso" />
+          <NavigationProperty Name="DiaSemana" Relationship="Self.FK__Horario__DiaId__4D94879B" FromRole="Horario" ToRole="DiaSemana" />
+          <NavigationProperty Name="HorarioCurso" Relationship="Self.FK__Horario__HoraId__4E88ABD4" FromRole="Horario" ToRole="HorarioCurso" />
+          <NavigationProperty Name="Matricula" Relationship="Self.FK__Matricula__Horar__5DCAEF64" FromRole="Horario" ToRole="Matricula" />
+          <NavigationProperty Name="SolicitudReposicion" Relationship="Self.FK__Solicitud__Horar__6EF57B66" FromRole="Horario" ToRole="SolicitudReposicion" />
+          <NavigationProperty Name="SolicitudExcepcion" Relationship="Self.FK_SolExc_Horario" FromRole="Horario" ToRole="SolicitudExcepcion" />
+        </EntityType>
+        <EntityType Name="HorarioCurso">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Horario" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Horario1" Relationship="Self.FK__Horario__HoraId__4E88ABD4" FromRole="HorarioCurso" ToRole="Horario" />
+        </EntityType>
+        <EntityType Name="Materia">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="Tipo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Activa" Type="Boolean" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Matricula">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="CursoId" Type="Int32" Nullable="false" />
+          <Property Name="FechaMatricula" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="HorarioId" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK__Matricula__Curso__5CD6CB2B" FromRole="Matricula" ToRole="Curso" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Matricula__Horar__5DCAEF64" FromRole="Matricula" ToRole="Horario" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Matricula__Estud__5BE2A6F2" FromRole="Matricula" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="MetodoPago">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="Activo" Type="Boolean" Nullable="false" />
+          <Property Name="ImagenUrl" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+        </EntityType>
+        <EntityType Name="Profesor">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Profesor__Id__3D5E1FD2" FromRole="Profesor" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="Rol">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Descripcion" Type="String" MaxLength="50" FixedLength="false" Unicode="false" Nullable="false" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Usuario__RolId__3A81B327" FromRole="Rol" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="SolicitudExcepcion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="CursoId" Type="Int32" Nullable="false" />
+          <Property Name="HorarioId" Type="Int32" />
+          <Property Name="FechaClase" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="TipoExcepcionId" Type="Int32" Nullable="false" />
+          <Property Name="Motivo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <Property Name="Estado" Type="String" MaxLength="15" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaSolicitud" Type="DateTime" Nullable="false" Precision="3" />
+          <Property Name="RevisadoPorId" Type="Int32" />
+          <Property Name="FechaRespuesta" Type="DateTime" Precision="3" />
+          <Property Name="ComentarioRespuesta" Type="String" MaxLength="500" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK_SolExc_Curso" FromRole="SolicitudExcepcion" ToRole="Curso" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK_SolExc_Horario" FromRole="SolicitudExcepcion" ToRole="Horario" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK_SolExc_Estudiante" FromRole="SolicitudExcepcion" ToRole="Usuario" />
+          <NavigationProperty Name="Usuario1" Relationship="Self.FK_SolExc_Reviewer" FromRole="SolicitudExcepcion" ToRole="Usuario" />
+          <NavigationProperty Name="TipoExcepcion" Relationship="Self.FK_SolExc_Tipo" FromRole="SolicitudExcepcion" ToRole="TipoExcepcion" />
+        </EntityType>
+        <EntityType Name="SolicitudReposicion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="EstudianteId" Type="Int32" Nullable="false" />
+          <Property Name="HorarioId" Type="Int32" Nullable="false" />
+          <Property Name="Motivo" Type="String" MaxLength="500" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Estado" Type="String" MaxLength="20" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="FechaSolicitud" Type="DateTime" Nullable="false" Precision="3" />
+          <NavigationProperty Name="Horario" Relationship="Self.FK__Solicitud__Horar__6EF57B66" FromRole="SolicitudReposicion" ToRole="Horario" />
+          <NavigationProperty Name="Usuario" Relationship="Self.FK__Solicitud__Estud__6E01572D" FromRole="SolicitudReposicion" ToRole="Usuario" />
+        </EntityType>
+        <EntityType Name="TipoExcepcion">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Activa" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="SolicitudExcepcion" Relationship="Self.FK_SolExc_Tipo" FromRole="TipoExcepcion" ToRole="SolicitudExcepcion" />
+        </EntityType>
+        <EntityType Name="TrabajoClase">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="CursoId" Type="Int32" Nullable="false" />
+          <Property Name="NumeroClase" Type="Int32" Nullable="false" />
+          <Property Name="Titulo" Type="String" MaxLength="200" FixedLength="false" Unicode="true" />
+          <Property Name="Descripcion" Type="String" MaxLength="Max" FixedLength="false" Unicode="true" />
+          <Property Name="FechaPublicacion" Type="DateTime" Precision="3" />
+          <Property Name="ArchivoRuta" Type="String" MaxLength="300" FixedLength="false" Unicode="true" />
+          <Property Name="FechaEntrega" Type="DateTime" Precision="3" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK__TrabajoCl__Curso__08B54D69" FromRole="TrabajoClase" ToRole="Curso" />
+          <NavigationProperty Name="EntregaEstudiante" Relationship="Self.FK__EntregaEs__Traba__0C85DE4D" FromRole="TrabajoClase" ToRole="EntregaEstudiante" />
+        </EntityType>
+        <EntityType Name="Usuario">
+          <Key>
+            <PropertyRef Name="Id" />
+          </Key>
+          <Property Name="Id" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Nombre" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Apellido" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Email" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="Direccion" Type="String" MaxLength="150" FixedLength="false" Unicode="false" />
+          <Property Name="Telefono" Type="String" MaxLength="20" FixedLength="false" Unicode="false" />
+          <Property Name="Contrasena" Type="String" MaxLength="100" FixedLength="false" Unicode="false" Nullable="false" />
+          <Property Name="RolId" Type="Int32" Nullable="false" />
+          <Property Name="EstadoUsuario" Type="Boolean" Nullable="false" />
+          <NavigationProperty Name="Asistencia" Relationship="Self.FK__Asistenci__Estud__5441852A" FromRole="Usuario" ToRole="Asistencia" />
+          <NavigationProperty Name="Calificacion" Relationship="Self.FK__Calificac__Estud__03F0984C" FromRole="Usuario" ToRole="Calificacion" />
+          <NavigationProperty Name="Curso" Relationship="Self.FK__Curso__ProfesorI__48CFD27E" FromRole="Usuario" ToRole="Curso" />
+          <NavigationProperty Name="EntregaEstudiante" Relationship="Self.FK__EntregaEs__Estud__0D7A0286" FromRole="Usuario" ToRole="EntregaEstudiante" />
+          <NavigationProperty Name="Estudiante" Relationship="Self.FK__Estudiante__Id__403A8C7D" FromRole="Usuario" ToRole="Estudiante" />
+          <NavigationProperty Name="EvaluacionDocente" Relationship="Self.FK_EvalDoc_Creador" FromRole="Usuario" ToRole="EvaluacionDocente" />
+          <NavigationProperty Name="EvaluacionDocente1" Relationship="Self.FK_EvalDoc_Modificador" FromRole="Usuario" ToRole="EvaluacionDocente" />
+          <NavigationProperty Name="Matricula" Relationship="Self.FK__Matricula__Estud__5BE2A6F2" FromRole="Usuario" ToRole="Matricula" />
+          <NavigationProperty Name="Profesor" Relationship="Self.FK__Profesor__Id__3D5E1FD2" FromRole="Usuario" ToRole="Profesor" />
+          <NavigationProperty Name="Rol" Relationship="Self.FK__Usuario__RolId__3A81B327" FromRole="Usuario" ToRole="Rol" />
+          <NavigationProperty Name="SolicitudExcepcion" Relationship="Self.FK_SolExc_Estudiante" FromRole="Usuario" ToRole="SolicitudExcepcion" />
+          <NavigationProperty Name="SolicitudExcepcion1" Relationship="Self.FK_SolExc_Reviewer" FromRole="Usuario" ToRole="SolicitudExcepcion" />
+          <NavigationProperty Name="SolicitudReposicion" Relationship="Self.FK__Solicitud__Estud__6E01572D" FromRole="Usuario" ToRole="SolicitudReposicion" />
+        </EntityType>
+        <Association Name="FK__Asistenci__Estad__5629CD9C">
+          <End Role="EstadoAsistencia" Type="Self.EstadoAsistencia" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="EstadoAsistencia">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="EstadoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Asistenci__Estud__5441852A">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Asistenci__Horar__5535A963">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="Asistencia" Type="Self.Asistencia" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Asistencia">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__AulaId__4CA06362">
+          <End Role="Aula" Type="Self.Aula" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Aula">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="AulaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Calificac__Curso__04E4BC85">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Calificacion" Type="Self.Calificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Calificacion">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Calificac__Estud__03F0984C">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Calificacion" Type="Self.Calificacion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Calificacion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Curso__ProfesorI__48CFD27E">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Curso" Type="Self.Curso" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Curso">
+              <PropertyRef Name="ProfesorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__CursoId__4BAC3F29">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Curso__5CD6CB2B">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__TrabajoCl__Curso__08B54D69">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="TrabajoClase" Type="Self.TrabajoClase" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="TrabajoClase">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Curso">
+          <End Role="Curso" Type="Self.Curso" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Curso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="CursoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__DiaId__4D94879B">
+          <End Role="DiaSemana" Type="Self.DiaSemana" Multiplicity="1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="DiaSemana">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="DiaId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EntregaEs__Estud__0D7A0286">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="EntregaEstudiante" Type="Self.EntregaEstudiante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EntregaEstudiante">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__EntregaEs__Traba__0C85DE4D">
+          <End Role="TrabajoClase" Type="Self.TrabajoClase" Multiplicity="1" />
+          <End Role="EntregaEstudiante" Type="Self.EntregaEstudiante" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TrabajoClase">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EntregaEstudiante">
+              <PropertyRef Name="TrabajoId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Estudiante__Id__403A8C7D">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Estudiante" Type="Self.Estudiante" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Estudiante">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EvalDoc_Creador">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="EvaluacionDocente" Type="Self.EvaluacionDocente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EvaluacionDocente">
+              <PropertyRef Name="CreadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_EvalDoc_Modificador">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
+          <End Role="EvaluacionDocente" Type="Self.EvaluacionDocente" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="EvaluacionDocente">
+              <PropertyRef Name="ModificadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Horario__HoraId__4E88ABD4">
+          <End Role="HorarioCurso" Type="Self.HorarioCurso" Multiplicity="0..1" />
+          <End Role="Horario" Type="Self.Horario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="HorarioCurso">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Horario">
+              <PropertyRef Name="HoraId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Horar__5DCAEF64">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__Horar__6EF57B66">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="1" />
+          <End Role="SolicitudReposicion" Type="Self.SolicitudReposicion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudReposicion">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Horario">
+          <End Role="Horario" Type="Self.Horario" Multiplicity="0..1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Horario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="HorarioId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Matricula__Estud__5BE2A6F2">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Matricula" Type="Self.Matricula" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Matricula">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Profesor__Id__3D5E1FD2">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="Profesor" Type="Self.Profesor" Multiplicity="0..1" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Profesor">
+              <PropertyRef Name="Id" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Usuario__RolId__3A81B327">
+          <End Role="Rol" Type="Self.Rol" Multiplicity="1" />
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Rol">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="Usuario">
+              <PropertyRef Name="RolId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Estudiante">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Reviewer">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="0..1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="RevisadoPorId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_SolExc_Tipo">
+          <End Role="TipoExcepcion" Type="Self.TipoExcepcion" Multiplicity="1" />
+          <End Role="SolicitudExcepcion" Type="Self.SolicitudExcepcion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TipoExcepcion">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudExcepcion">
+              <PropertyRef Name="TipoExcepcionId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK__Solicitud__Estud__6E01572D">
+          <End Role="Usuario" Type="Self.Usuario" Multiplicity="1" />
+          <End Role="SolicitudReposicion" Type="Self.SolicitudReposicion" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Usuario">
+              <PropertyRef Name="Id" />
+            </Principal>
+            <Dependent Role="SolicitudReposicion">
+              <PropertyRef Name="EstudianteId" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="HarmoniaDBEntities" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Asistencia" EntityType="Self.Asistencia" />
+          <EntitySet Name="Aula" EntityType="Self.Aula" />
+          <EntitySet Name="Calificacion" EntityType="Self.Calificacion" />
+          <EntitySet Name="Curso" EntityType="Self.Curso" />
+          <EntitySet Name="DiaSemana" EntityType="Self.DiaSemana" />
+          <EntitySet Name="EntregaEstudiante" EntityType="Self.EntregaEstudiante" />
+          <EntitySet Name="EstadoAsistencia" EntityType="Self.EstadoAsistencia" />
+          <EntitySet Name="Estudiante" EntityType="Self.Estudiante" />
+          <EntitySet Name="EvaluacionDocente" EntityType="Self.EvaluacionDocente" />
+          <EntitySet Name="Horario" EntityType="Self.Horario" />
+          <EntitySet Name="HorarioCurso" EntityType="Self.HorarioCurso" />
+          <EntitySet Name="Materia" EntityType="Self.Materia" />
+          <EntitySet Name="Matricula" EntityType="Self.Matricula" />
+          <EntitySet Name="MetodoPago" EntityType="Self.MetodoPago" />
+          <EntitySet Name="Profesor" EntityType="Self.Profesor" />
+          <EntitySet Name="Rol" EntityType="Self.Rol" />
+          <EntitySet Name="SolicitudExcepcion" EntityType="Self.SolicitudExcepcion" />
+          <EntitySet Name="SolicitudReposicion" EntityType="Self.SolicitudReposicion" />
+          <EntitySet Name="TipoExcepcion" EntityType="Self.TipoExcepcion" />
+          <EntitySet Name="TrabajoClase" EntityType="Self.TrabajoClase" />
+          <EntitySet Name="Usuario" EntityType="Self.Usuario" />
+          <AssociationSet Name="FK__Asistenci__Estad__5629CD9C" Association="Self.FK__Asistenci__Estad__5629CD9C">
+            <End Role="EstadoAsistencia" EntitySet="EstadoAsistencia" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Asistenci__Estud__5441852A" Association="Self.FK__Asistenci__Estud__5441852A">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Asistenci__Horar__5535A963" Association="Self.FK__Asistenci__Horar__5535A963">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="Asistencia" EntitySet="Asistencia" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__AulaId__4CA06362" Association="Self.FK__Horario__AulaId__4CA06362">
+            <End Role="Aula" EntitySet="Aula" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Calificac__Curso__04E4BC85" Association="Self.FK__Calificac__Curso__04E4BC85">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Calificacion" EntitySet="Calificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Calificac__Estud__03F0984C" Association="Self.FK__Calificac__Estud__03F0984C">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Calificacion" EntitySet="Calificacion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Curso__ProfesorI__48CFD27E" Association="Self.FK__Curso__ProfesorI__48CFD27E">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Curso" EntitySet="Curso" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__CursoId__4BAC3F29" Association="Self.FK__Horario__CursoId__4BAC3F29">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Curso__5CD6CB2B" Association="Self.FK__Matricula__Curso__5CD6CB2B">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__TrabajoCl__Curso__08B54D69" Association="Self.FK__TrabajoCl__Curso__08B54D69">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="TrabajoClase" EntitySet="TrabajoClase" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Curso" Association="Self.FK_SolExc_Curso">
+            <End Role="Curso" EntitySet="Curso" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__DiaId__4D94879B" Association="Self.FK__Horario__DiaId__4D94879B">
+            <End Role="DiaSemana" EntitySet="DiaSemana" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EntregaEs__Estud__0D7A0286" Association="Self.FK__EntregaEs__Estud__0D7A0286">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EntregaEstudiante" EntitySet="EntregaEstudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK__EntregaEs__Traba__0C85DE4D" Association="Self.FK__EntregaEs__Traba__0C85DE4D">
+            <End Role="TrabajoClase" EntitySet="TrabajoClase" />
+            <End Role="EntregaEstudiante" EntitySet="EntregaEstudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Estudiante__Id__403A8C7D" Association="Self.FK__Estudiante__Id__403A8C7D">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Estudiante" EntitySet="Estudiante" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EvalDoc_Creador" Association="Self.FK_EvalDoc_Creador">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EvaluacionDocente" EntitySet="EvaluacionDocente" />
+          </AssociationSet>
+          <AssociationSet Name="FK_EvalDoc_Modificador" Association="Self.FK_EvalDoc_Modificador">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="EvaluacionDocente" EntitySet="EvaluacionDocente" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Horario__HoraId__4E88ABD4" Association="Self.FK__Horario__HoraId__4E88ABD4">
+            <End Role="HorarioCurso" EntitySet="HorarioCurso" />
+            <End Role="Horario" EntitySet="Horario" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Horar__5DCAEF64" Association="Self.FK__Matricula__Horar__5DCAEF64">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__Horar__6EF57B66" Association="Self.FK__Solicitud__Horar__6EF57B66">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="SolicitudReposicion" EntitySet="SolicitudReposicion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Horario" Association="Self.FK_SolExc_Horario">
+            <End Role="Horario" EntitySet="Horario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Matricula__Estud__5BE2A6F2" Association="Self.FK__Matricula__Estud__5BE2A6F2">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Matricula" EntitySet="Matricula" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Profesor__Id__3D5E1FD2" Association="Self.FK__Profesor__Id__3D5E1FD2">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="Profesor" EntitySet="Profesor" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Usuario__RolId__3A81B327" Association="Self.FK__Usuario__RolId__3A81B327">
+            <End Role="Rol" EntitySet="Rol" />
+            <End Role="Usuario" EntitySet="Usuario" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Estudiante" Association="Self.FK_SolExc_Estudiante">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Reviewer" Association="Self.FK_SolExc_Reviewer">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK_SolExc_Tipo" Association="Self.FK_SolExc_Tipo">
+            <End Role="TipoExcepcion" EntitySet="TipoExcepcion" />
+            <End Role="SolicitudExcepcion" EntitySet="SolicitudExcepcion" />
+          </AssociationSet>
+          <AssociationSet Name="FK__Solicitud__Estud__6E01572D" Association="Self.FK__Solicitud__Estud__6E01572D">
+            <End Role="Usuario" EntitySet="Usuario" />
+            <End Role="SolicitudReposicion" EntitySet="SolicitudReposicion" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="HarmoniaDBModelStoreContainer" CdmEntityContainer="HarmoniaDBEntities">
+          <EntitySetMapping Name="Asistencia">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Asistencia">
+              <MappingFragment StoreEntitySet="Asistencia">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="HorarioId" ColumnName="HorarioId" />
+                <ScalarProperty Name="EstadoId" ColumnName="EstadoId" />
+                <ScalarProperty Name="NumeroClase" ColumnName="NumeroClase" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Aula">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Aula">
+              <MappingFragment StoreEntitySet="Aula">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Calificacion">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Calificacion">
+              <MappingFragment StoreEntitySet="Calificacion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="CursoId" ColumnName="CursoId" />
+                <ScalarProperty Name="Nota" ColumnName="Nota" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="Retroalimentacion" ColumnName="Retroalimentacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Curso">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Curso">
+              <MappingFragment StoreEntitySet="Curso">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="ProfesorId" ColumnName="ProfesorId" />
+                <ScalarProperty Name="RequiereInstrumento" ColumnName="RequiereInstrumento" />
+                <ScalarProperty Name="ImagenRuta" ColumnName="ImagenRuta" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="DiaSemana">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.DiaSemana">
+              <MappingFragment StoreEntitySet="DiaSemana">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="NombreDia" ColumnName="NombreDia" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EntregaEstudiante">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.EntregaEstudiante">
+              <MappingFragment StoreEntitySet="EntregaEstudiante">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="TrabajoId" ColumnName="TrabajoId" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="FechaEntrega" ColumnName="FechaEntrega" />
+                <ScalarProperty Name="ArchivoRuta" ColumnName="ArchivoRuta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EstadoAsistencia">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.EstadoAsistencia">
+              <MappingFragment StoreEntitySet="EstadoAsistencia">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="NombreEstado" ColumnName="NombreEstado" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Estudiante">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Estudiante">
+              <MappingFragment StoreEntitySet="Estudiante">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="EvaluacionDocente">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.EvaluacionDocente">
+              <MappingFragment StoreEntitySet="EvaluacionDocente">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Titulo" ColumnName="Titulo" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="UrlFormulario" ColumnName="UrlFormulario" />
+                <ScalarProperty Name="FechaInicio" ColumnName="FechaInicio" />
+                <ScalarProperty Name="FechaFin" ColumnName="FechaFin" />
+                <ScalarProperty Name="Publicado" ColumnName="Publicado" />
+                <ScalarProperty Name="MostrarComoIframe" ColumnName="MostrarComoIframe" />
+                <ScalarProperty Name="CreadoPorId" ColumnName="CreadoPorId" />
+                <ScalarProperty Name="FechaCreacion" ColumnName="FechaCreacion" />
+                <ScalarProperty Name="ModificadoPorId" ColumnName="ModificadoPorId" />
+                <ScalarProperty Name="FechaModificacion" ColumnName="FechaModificacion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Horario">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Horario">
+              <MappingFragment StoreEntitySet="Horario">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CursoId" ColumnName="CursoId" />
+                <ScalarProperty Name="AulaId" ColumnName="AulaId" />
+                <ScalarProperty Name="DiaId" ColumnName="DiaId" />
+                <ScalarProperty Name="HoraId" ColumnName="HoraId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="HorarioCurso">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.HorarioCurso">
+              <MappingFragment StoreEntitySet="HorarioCurso">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Horario" ColumnName="Horario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Materia">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Materia">
+              <MappingFragment StoreEntitySet="Materia">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Tipo" ColumnName="Tipo" />
+                <ScalarProperty Name="Activa" ColumnName="Activa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Matricula">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Matricula">
+              <MappingFragment StoreEntitySet="Matricula">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="CursoId" ColumnName="CursoId" />
+                <ScalarProperty Name="FechaMatricula" ColumnName="FechaMatricula" />
+                <ScalarProperty Name="HorarioId" ColumnName="HorarioId" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="MetodoPago">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.MetodoPago">
+              <MappingFragment StoreEntitySet="MetodoPago">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="Activo" ColumnName="Activo" />
+                <ScalarProperty Name="ImagenUrl" ColumnName="ImagenUrl" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Profesor">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Profesor">
+              <MappingFragment StoreEntitySet="Profesor">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Rol">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Rol">
+              <MappingFragment StoreEntitySet="Rol">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SolicitudExcepcion">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.SolicitudExcepcion">
+              <MappingFragment StoreEntitySet="SolicitudExcepcion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="CursoId" ColumnName="CursoId" />
+                <ScalarProperty Name="HorarioId" ColumnName="HorarioId" />
+                <ScalarProperty Name="FechaClase" ColumnName="FechaClase" />
+                <ScalarProperty Name="TipoExcepcionId" ColumnName="TipoExcepcionId" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="FechaSolicitud" ColumnName="FechaSolicitud" />
+                <ScalarProperty Name="RevisadoPorId" ColumnName="RevisadoPorId" />
+                <ScalarProperty Name="FechaRespuesta" ColumnName="FechaRespuesta" />
+                <ScalarProperty Name="ComentarioRespuesta" ColumnName="ComentarioRespuesta" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="SolicitudReposicion">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.SolicitudReposicion">
+              <MappingFragment StoreEntitySet="SolicitudReposicion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="EstudianteId" ColumnName="EstudianteId" />
+                <ScalarProperty Name="HorarioId" ColumnName="HorarioId" />
+                <ScalarProperty Name="Motivo" ColumnName="Motivo" />
+                <ScalarProperty Name="Estado" ColumnName="Estado" />
+                <ScalarProperty Name="FechaSolicitud" ColumnName="FechaSolicitud" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TipoExcepcion">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.TipoExcepcion">
+              <MappingFragment StoreEntitySet="TipoExcepcion">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Activa" ColumnName="Activa" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TrabajoClase">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.TrabajoClase">
+              <MappingFragment StoreEntitySet="TrabajoClase">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="CursoId" ColumnName="CursoId" />
+                <ScalarProperty Name="NumeroClase" ColumnName="NumeroClase" />
+                <ScalarProperty Name="Titulo" ColumnName="Titulo" />
+                <ScalarProperty Name="Descripcion" ColumnName="Descripcion" />
+                <ScalarProperty Name="FechaPublicacion" ColumnName="FechaPublicacion" />
+                <ScalarProperty Name="ArchivoRuta" ColumnName="ArchivoRuta" />
+                <ScalarProperty Name="FechaEntrega" ColumnName="FechaEntrega" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Usuario">
+            <EntityTypeMapping TypeName="HarmoniaDBModel.Usuario">
+              <MappingFragment StoreEntitySet="Usuario">
+                <ScalarProperty Name="Id" ColumnName="Id" />
+                <ScalarProperty Name="Nombre" ColumnName="Nombre" />
+                <ScalarProperty Name="Apellido" ColumnName="Apellido" />
+                <ScalarProperty Name="Email" ColumnName="Email" />
+                <ScalarProperty Name="Direccion" ColumnName="Direccion" />
+                <ScalarProperty Name="Telefono" ColumnName="Telefono" />
+                <ScalarProperty Name="Contrasena" ColumnName="Contrasena" />
+                <ScalarProperty Name="RolId" ColumnName="RolId" />
+                <ScalarProperty Name="EstadoUsuario" ColumnName="EstadoUsuario" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="None" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

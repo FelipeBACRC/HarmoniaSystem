@@ -1,0 +1,236 @@
+@model List<Harmonia.Models.ClaseAgendaModel>
+@{
+    ViewBag.Title = "Mi agenda";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+@section styles {
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/main.min.css" />
+    <style>
+        #agendaCalendar .fc-event {
+            cursor: pointer;
+        }
+    </style>
+}
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Agenda</h5>
+        <h1>Proximas clases</h1>
+        <p class="text-muted mb-0">Consulta tus clases en el calendario y gestiona reposiciones cuando lo necesites.</p>
+    </div>
+
+    <div class="card shadow-sm mb-4">
+        <div class="card-body">
+            <div id="agendaCalendar"></div>
+            <div id="calendarError" class="alert alert-danger d-none mt-3">
+                No se pudieron cargar los eventos de tu agenda. Intenta refrescar la pagina.
+            </div>
+            <div id="calendarInfo" class="alert alert-info d-none mt-3"></div>
+        </div>
+    </div>
+
+    <h3 class="h5 mb-3">Detalle de clases y reposiciones</h3>
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead>
+                <tr>
+                    <th>Curso</th>
+                    <th>Dia</th>
+                    <th>Horario</th>
+                    <th>Aula</th>
+                    <th>Reposicion</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var c in Model)
+                    {
+                        <tr>
+                            <td>@c.NombreCurso</td>
+                            <td>@c.Dia</td>
+                            <td>@c.Hora</td>
+                            <td>@c.Aula</td>
+                            <td>
+                                @if (c.ReposicionEnviada)
+                                {
+                                    var textoEstado = string.IsNullOrWhiteSpace(c.EstadoReposicion) ? "Enviado" : c.EstadoReposicion;
+                                    <button type="button" class="btn btn-sm btn-success" disabled>@textoEstado</button>
+                                }
+                                else
+                                {
+                                    <button type="button"
+                                            class="btn btn-sm btn-outline-primary solicitar-reposicion"
+                                            data-horario="@c.HorarioId"
+                                            data-curso="@c.NombreCurso"
+                                            data-aula="@c.Aula"
+                                            data-dia="@c.Dia"
+                                            data-hora="@c.Hora">
+                                        Reposicion
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="5" class="text-center">No hay clases programadas.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="modal fade" id="reposicionModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Solicitud de reposicion</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <p class="small text-muted mb-3" id="reposicionResumen"></p>
+                <div class="alert alert-danger d-none" id="reposicionError"></div>
+                <form id="formReposicion">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" id="reposicionHorarioId" name="horarioId" />
+                    <div class="mb-3">
+                        <label for="reposicionMotivo" class="form-label">Motivo de la reposicion</label>
+                        <textarea class="form-control" id="reposicionMotivo" name="motivo" rows="4" maxlength="500" required></textarea>
+                        <small class="form-text text-muted">Maximo 500 caracteres.</small>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <button type="button" class="btn btn-primary" id="btnEnviarReposicion">Enviar</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/index.global.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.10/locales-all.global.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var calendarEl = document.getElementById('agendaCalendar');
+            if (!calendarEl) {
+                return;
+            }
+
+            var calendarInfo = document.getElementById('calendarInfo');
+            var calendarError = document.getElementById('calendarError');
+
+            var calendar = new FullCalendar.Calendar(calendarEl, {
+                height: 'auto',
+                locale: 'es',
+                initialView: 'dayGridMonth',
+                headerToolbar: {
+                    left: 'prev,next today',
+                    center: 'title',
+                    right: 'dayGridMonth,timeGridWeek'
+                },
+                events: {
+                    url: '@Url.Action("EventosAgenda", "Matriculas")',
+                    failure: function () {
+                        if (calendarError) {
+                            calendarError.classList.remove('d-none');
+                        }
+                    }
+                },
+                eventTimeFormat: {
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    hour12: true
+                },
+                eventClick: function (info) {
+                    if (!calendarInfo) {
+                        return;
+                    }
+
+                    var props = info.event.extendedProps || {};
+                    var detalles = '<strong>' + info.event.title + '</strong><br/>' +
+                        (props.horario ? props.horario : '') +
+                        (props.aula ? ' | Aula: ' + props.aula : '') +
+                        (props.dia ? ' | ' + props.dia : '');
+
+                    calendarInfo.innerHTML = detalles;
+                    calendarInfo.classList.remove('d-none');
+                }
+            });
+
+            calendar.render();
+        });
+    </script>
+
+    <script>
+        (function () {
+            var modalElement = document.getElementById('reposicionModal');
+            if (!modalElement) {
+                return;
+            }
+
+            var modalInstance = bootstrap.Modal.getOrCreateInstance(modalElement);
+            var $modal = $('#reposicionModal');
+            var resumen = $('#reposicionResumen');
+            var motivo = $('#reposicionMotivo');
+            var errorBox = $('#reposicionError');
+            var form = $('#formReposicion');
+
+            $('.solicitar-reposicion').on('click', function () {
+                var btn = $(this);
+                var descripcion = 'Curso: <strong>' + btn.data('curso') + '</strong> | Aula: ' + (btn.data('aula') || '-') +
+                    ' | Dia: ' + (btn.data('dia') || '-') + ' | Hora: ' + (btn.data('hora') || '-');
+
+                resumen.html(descripcion);
+                $('#reposicionHorarioId').val(btn.data('horario'));
+                motivo.val('');
+                errorBox.addClass('d-none').text('');
+                $modal.data('trigger-button', btn);
+                modalInstance.show();
+                setTimeout(function () { motivo.trigger('focus'); }, 300);
+            });
+
+            $('#btnEnviarReposicion').on('click', function () {
+                if (!form[0].checkValidity()) {
+                    form[0].reportValidity();
+                    return;
+                }
+
+                var triggerButton = $modal.data('trigger-button');
+                var requestData = form.serialize();
+
+                $.ajax({
+                    url: '@Url.Action("SolicitarReposicion", "Matriculas")',
+                    type: 'POST',
+                    data: requestData,
+                    success: function (response) {
+                        if (!response || !response.success) {
+                            var mensaje = (response && response.message) ? response.message : 'No se pudo enviar la solicitud.';
+                            errorBox.removeClass('d-none').text(mensaje);
+                            return;
+                        }
+
+                        if (triggerButton && triggerButton.length) {
+                            var enviadoBtn = $('<button/>', {
+                                type: 'button',
+                                class: 'btn btn-sm btn-success',
+                                text: 'Enviado',
+                                disabled: true
+                            });
+                            triggerButton.replaceWith(enviadoBtn);
+                        }
+
+                        modalInstance.hide();
+                    },
+                    error: function () {
+                        errorBox.removeClass('d-none').text('Ocurrio un error al enviar la solicitud.');
+                    }
+                });
+            });
+        })();
+    </script>
+}

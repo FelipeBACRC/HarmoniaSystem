@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Charlenne Stewart Academy</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link rel="icon" type="image/png" sizes="16x16" href="/Images/logo-academia-png-100.png" />
+    <link href="img/favicon.ico" rel="icon">
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <link href="https://cdn.datatables.net/1.13.6/css/dataTables.bootstrap5.min.css" rel="stylesheet" />
+    <link href="~/Content/css/Home/owl.carousel.min.css" rel="stylesheet">
+    <link href="~/Content/css/Home/styleHomePage.css" rel="stylesheet" />
+    @RenderSection("styles", required: false)
+</head>
+
+<body class="d-flex flex-column min-vh-100">
+
+    @{
+        int? id = Session["Id"] as int?;
+        var nombre = Session["Nombre"].ToString();
+        var apelido = Session["Apellido"].ToString();
+        var email = Session["Email"].ToString();
+        var idRol = Session["IdRol"]?.ToString();
+    }
+
+    <!-- Topbar Start -->
+    <div class="container-fluid d-none d-lg-block">
+        <div class="row align-items-center py-4 px-xl-5">
+            <div class="col-lg-3">
+                <a href="@Url.Action("Principal", "Home")" class="text-decoration-none">
+                    <h1 class="m-0"><span class="text-primary">Charlenne </span>Stewart Academy</h1>
+                </a>
+            </div>
+        </div>
+    </div>
+    <!-- Topbar End -->
+    <!-- Navbar Start -->
+    <div class="container-fluid">
+        <div class="row border-top px-xl-5">
+            <div class="col-lg-3 d-none d-lg-block">
+                <a class="d-flex align-items-center justify-content-between bg-secondary w-100 text-decoration-none"
+                   data-bs-toggle="collapse" href="#navbar-vertical" style="height: 67px; padding: 0 30px;">
+                    <h5 class="text-primary m-0"><i class="fa fa-book-open mr-2"></i>Clases</h5>
+                    <i class="fa fa-angle-down text-primary"></i>
+                </a>
+                <nav class="collapse position-absolute navbar navbar-vertical navbar-light align-items-start p-0 border border-top-0 border-bottom-0 bg-light"
+                     id="navbar-vertical" style="width: calc(100% - 30px); z-index: 9;">
+                    <div class="navbar-nav w-100">
+                        <a href="@Url.Action("Canto","Home")" class="nav-item nav-link">Canto</a>
+                        <a href="@Url.Action("TeoriaMusical","Home")" class="nav-item nav-link">Teoría Musical</a>
+                        <a href="@Url.Action("HistoriaMusica","Home")" class="nav-item nav-link">Historia de la Música</a>
+                    </div>
+                </nav>
+            </div>
+
+            <div class="col-lg-9">
+                <nav class="navbar navbar-expand-lg bg-light navbar-light py-3 py-lg-0 px-0">
+                    <a href="" class="text-decoration-none d-block d-lg-none">
+                        <h1 class="m-0"><span class="text-primary">CHARLENNE</span></h1>
+                    </a>
+
+                    <button class="navbar-toggler" type="button"
+                            data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+                            aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="navbarCollapse">
+                        <!-- Menú izquierda -->
+                        <div class="navbar-nav py-0">
+                            <a href="@Url.Action("Principal","Home")" class="nav-item nav-link active">Home</a>
+
+
+                            @if (idRol == "3")
+                            {
+                                <a href="@Url.Action("ConsultarMisCursosAsignados", "Cursos")" class="nav-item nav-link">Mis Cursos</a>
+                            }
+
+                            @if (idRol == "2")
+                            {
+                                <div class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                                        Matrícula
+                                    </a>
+                                    <div class="dropdown-menu rounded-0 m-0">
+                                        <a href="@Url.Action("ListarCursos","Matriculas")" class="dropdown-item">Inscribirse</a>
+                                        <a href="@Url.Action("MisMatriculas","Matriculas")" class="dropdown-item">Mis Matrículas</a>
+                                    </div>
+                                </div>
+                                <a href="@Url.Action("MisCursosEstudiante","Estudiante")" class="nav-item nav-link">Mis Cursos</a>
+                                <a href="@Url.Action("MiAgenda","Matriculas")" class="nav-item nav-link">Mi agenda</a>
+                            }
+                            <div class="nav-item dropdown">
+                                <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                                    Más
+                                </a>
+                                <div class="dropdown-menu rounded-0 m-0">
+                                    <a href="@Url.Action("Nosotros","Home")" class="dropdown-item">Sobre Nosotros</a>
+                                    <a href="@Url.Action("Contacto","Home")" class="dropdown-item">Contacto</a>
+                                    <a href="@Url.Action("MetodoPagoView","MetodoPago")" class="dropdown-item">Métodos de Pago</a>
+                                    @if (idRol == "2")
+                                    {
+                                        <a href="@Url.Action("Responder","EvaluacionDocente")" class="dropdown-item">Evaluacion Docente</a>
+                                    }
+                                </div>
+                            </div>
+
+                            @if (idRol == "1")
+                            {
+                                <div class="nav-item dropdown">
+                                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown" role="button" aria-expanded="false">
+                                        Administración
+                                    </a>
+                                    <div class="dropdown-menu rounded-0 m-0">
+                                        <a href="@Url.Action("Gestion", "GestionAcademica")" class="dropdown-item">Gestión Académica</a>
+                                        <a href="@Url.Action("AdministracionUsuario", "Usuario")" class="dropdown-item">Gestión de Usuarios</a>
+                                        <a href="@Url.Action("ConsultarReporte", "Reportes")" class="dropdown-item">Gestión de Reportes</a>
+                                        <a href="@Url.Action("Pendientes","Excepciones")" class="dropdown-item">Excepciones Pendientes</a>
+                                        <a href="@Url.Action("Index","EvaluacionDocente")" class="dropdown-item">Evaluacion Docente</a>
+                                        <a href="@Url.Action("AdministrarMetodoPago","MetodoPago")" class="dropdown-item">Métodos de Pago</a>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <!-- Menú derecha (perfil / logout) -->
+                        <div class="navbar-nav py-0 ms-auto" id="navbarSupportedContent">
+                            <ul class="navbar-nav">
+                                <li class="nav-item dropdown">
+                                    <a class="nav-link dropdown-toggle waves-effect waves-dark pro-pic" href="#" data-bs-toggle="dropdown" aria-expanded="false">
+                                        <span class="m-l-5 font-medium d-none d-sm-inline-block">@nombre <i class="mdi mdi-chevron-down"></i></span>
+                                    </a>
+                                    <ul class="dropdown-menu dropdown-menu-end" style="right: 0; left: auto; z-index: 1050;">
+                                        <li>
+                                            <div class="d-flex no-block align-items-center p-3 bg-primary text-white mb-2 bg-">
+                                                <div class="ms-3">
+                                                    <h4 class="mb-0 text-secondary">@nombre @apelido</h4>
+                                                    <p class="mb-0">@email</p>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li>
+                                            @if (id != null)
+                                            {
+                                                <a class="dropdown-item" href='@Url.Action("EditarPerfil", "Usuario", new { id = id })'>
+                                                    <i class="ti-settings me-2"></i> Editar Perfil
+                                                </a>
+                                            }
+                                            else
+                                            {
+                                                <span class="dropdown-item text-danger">ID no disponible</span>
+                                            }
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" href='@Url.Action("CambiarContrasena", "Usuario", new { id = id })'>
+                                                <i class="ti-settings me-2"></i> Cambiar Contraseña
+                                            </a>
+                                        </li>
+                                        <li><hr class="dropdown-divider"></li>
+                                        <li>
+                                            <a class="dropdown-item" href='@Url.Action("CerrarSesion", "Home")'>
+                                                <i class="fa fa-power-off me-2"></i> Cerrar Sesión
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </div>
+    <!-- Navbar End -->
+    <!-- Contenido principal -->
+    <div class="flex-grow-1 main-wrapper">
+        @RenderBody()
+    </div>
+
+    <!-- Footer Start -->
+    <footer class="bg-dark text-white pt-5 px-sm-3 px-lg-5 mt-auto">
+        <div class="row pt-5">
+            <div class="col-lg-7 col-md-12">
+                <div class="row">
+                    <div class="col-md-6 mb-5">
+                        <h5 class="text-primary text-uppercase mb-4" style="letter-spacing: 5px;">Solicita información</h5>
+                        <a href="https://maps.app.goo.gl/XWZCu5Wsnkcwbn6P6" class="text-white">
+                            <p><i class="fa fa-map-marker-alt mr-2"></i>Av. 3, San José, Desamparados, Lomas de Salitral</p>
+                        </a>
+                        <p><i class="fa fa-phone-alt mr-2"></i>+506 8697 2380</p>
+                        <p><i class="fa fa-envelope mr-2"></i>duartecalderon@hotmail.com</p>
+                        <div class="d-flex justify-content-start mt-4">
+                            <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-outline-light btn-square" href="#"><i class="fab fa-instagram"></i></a>
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-5">
+                        <h5 class="text-primary text-uppercase mb-4" style="letter-spacing: 5px;">Clase</h5>
+                        <div class="d-flex flex-column justify-content-start">
+                            <a class="text-white mb-2" href="@Url.Action("Canto","Home")"><i class="fa fa-angle-right mr-2"></i>Canto</a>
+                            <a class="text-white mb-2" href="@Url.Action("TeoriaMusical","Home")"><i class="fa fa-angle-right mr-2"></i>Teoria Musical</a>
+                            <a class="text-white" href="@Url.Action("HistoriaMusica","Home")"><i class="fa fa-angle-right mr-2"></i>Historia de la Música</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="border-top py-4 mt-3" style="border-color: rgba(256, 256, 256, .1) !important;">
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <p class="m-0 text-white">&copy; Sistema Desarrollado por Harmonia.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+    <!-- Footer End -->
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+    <script src="mail/jqBootstrapValidation.min.js"></script>
+    <script src="~/Scripts/Home/easing.min.js"></script>
+    <script src="~/Scripts/Home/owl.carousel.min.js"></script>
+    <script src="~/Scripts/Home/main.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.6/js/dataTables.bootstrap5.min.js"></script>
+    <script src="~/Scripts/editables.js"></script>
+    <script src="~/Scripts/Cursos/dataTable.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    @* Modals según TempData *@
+    @if (TempData["RegistroExitoso"] != null && (bool)TempData["RegistroExitoso"])
+    {
+        <script>
+            $(document).ready(function () {
+                $('#registroExitosoModal').modal('show');
+            });
+        </script>
+    }
+
+    @if (TempData["EditarUsuario"] != null && (bool)TempData["EditarUsuario"])
+    {
+        <script>
+            $(document).ready(function () {
+                $('#editarUsuarioModal').modal('show');
+            });
+        </script>
+    }
+
+    @if (TempData["PerfilEditado"] != null && (bool)TempData["PerfilEditado"])
+    {
+        <script>
+            $(document).ready(function () {
+                $('#editarPerfilModal').modal('show');
+            });
+        </script>
+    }
+
+    @if (TempData["ContrasenaError"] != null)
+    {
+        <script>
+            $(document).ready(function () {
+                $('#cambioErrorModal').modal('show');
+            });
+        </script>
+    }
+
+    @if (TempData["ContrasenaExitosa"] != null && (bool)TempData["ContrasenaExitosa"])
+    {
+        <script>
+            $(document).ready(function () {
+                $('#cambioExitosoModal').modal('show');
+            });
+        </script>
+    }
+
+    <script>
+        $(document).ready(function () {
+            var exito = '@TempData["CambioExitoso"]';
+            if (exito === 'True') {
+                $('#modalCambioExitoso').modal('show');
+            } else if (exito === 'False') {
+                $('#modalCambioError').modal('show');
+            }
+        });
+    </script>
+
+    @RenderSection("scripts", required: false)
+
+    @if (idRol == "2")
+    {
+        @Html.Partial("_WhatsAppButton")
+    }
+
+    <script>
+        $(document).ready(function () {
+            $('#tablaMetodosPago').DataTable({
+                "paging": true,
+                "searching": true,
+                "ordering": true,
+                "info": true,
+                "lengthMenu": [5, 10, 25, 50],
+                "pageLength": 10,
+                "language": {
+                    "decimal": "",
+                    "emptyTable": "No hay datos disponibles",
+                    "info": "Mostrando _START_ a _END_ de _TOTAL_ registros",
+                    "infoEmpty": "Mostrando 0 a 0 de 0 registros",
+                    "infoFiltered": "(filtrado de _MAX_ registros totales)",
+                    "infoPostFix": "",
+                    "thousands": ",",
+                    "lengthMenu": "Mostrar _MENU_ registros",
+                    "loadingRecords": "Cargando...",
+                    "processing": "Procesando...",
+                    "search": "Buscar:",
+                    "zeroRecords": "No se encontraron registros coincidentes",
+                    "paginate": {
+                        "first": "Primero",
+                        "last": "Último",
+                        "next": "Siguiente",
+                        "previous": "Anterior"
+                    },
+                    "aria": {
+                        "sortAscending": ": activar para ordenar columna ascendente",
+                        "sortDescending": ": activar para ordenar columna descendente"
+                    }
+                }
+            });
+        });
+    </script>
+
+
+
+</body>
+
+</html>

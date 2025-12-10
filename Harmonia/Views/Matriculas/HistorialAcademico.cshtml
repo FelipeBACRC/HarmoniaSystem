@@ -1,0 +1,68 @@
+﻿@model Harmonia.Models.HistorialAcademicoModel
+@{
+    ViewBag.Title = "Historial académico";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Historial</h5>
+        <h1>Mi historial académico</h1>
+    </div>
+
+    @if (Model.Cursos == null || !Model.Cursos.Any())
+    {
+        <div class="alert alert-info">No hay datos de asistencia para mostrar.</div>
+    }
+    else
+    {
+        foreach (var c in Model.Cursos)
+        {
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <strong>@c.NombreCurso</strong>
+                    <span class="text-muted">Profesor: @c.Profesor</span>
+                </div>
+                <div class="card-body">
+                    <div class="row mb-3">
+                        <div class="col-md-3"><b>Total clases:</b> @c.TotalClases</div>
+                        <div class="col-md-3"><b>Presentes:</b> @c.Presentes</div>
+                        <div class="col-md-3"><b>Ausentes:</b> @c.Ausentes</div>
+                        <div class="col-md-3"><b>Asistencia:</b> @c.PorcentajeAsistencia.ToString("0.##")%</div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="table table-sm table-bordered">
+                            <thead>
+                                <tr>
+                                    <th># Clase</th>
+                                    <th>Fecha</th>
+                                    <th>Estado</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (c.Detalle != null && c.Detalle.Any())
+                                {
+                                    foreach (var d in c.Detalle)
+                                    {
+                                        <tr>
+                                            <td>@d.NumeroClase</td>
+                                            <td>@d.FechaHoraInicio.ToString("dd/MM/yyyy HH:mm")</td>
+                                            <td>@d.Estado</td>
+                                        </tr>
+                                    }
+                                }
+                                else
+                                {
+                                    <tr>
+                                        <td colspan="3" class="text-center">Sin detalle de asistencia.</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        }
+    }
+</div>

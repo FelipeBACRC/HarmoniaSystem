@@ -1,0 +1,109 @@
+﻿@model List<Harmonia.Models.CursoListadoModel>
+@{
+    ViewBag.Title = "Cursos disponibles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Inscripción</h5>
+        <h1>Cursos disponibles</h1>
+    </div>
+
+    <div class="row g-4">
+        @foreach (var c in Model)
+        {
+            <div class="col-md-4 col-lg-3">
+                <div class="card h-100 shadow-sm">
+                    @if (!string.IsNullOrEmpty(c.ImagenRuta))
+                    {
+                        <img src="@Url.Content(c.ImagenRuta)" class="card-img-top" alt="@c.NombreCurso" style="height:180px; object-fit:cover;">
+                    }
+                    <div class="card-body d-flex flex-column">
+                        <h5 class="card-title">@c.NombreCurso</h5>
+                        <p class="card-text mb-1"><strong>Profesor:</strong> @c.Profesor</p>
+                        <p class="card-text mb-3"><strong>Instrumento:</strong> @(c.RequiereInstrumento ? "Sí" : "No")</p>
+
+                        
+                        <button type="button"
+                                class="btn w-100 @(c.YaMatriculado ? "btn-secondary" : "btn-primary btn-inscribirme")"
+                                data-curso-id="@c.CursoId"
+                                data-curso-nombre="@c.NombreCurso"
+                                @(c.YaMatriculado ? "disabled" : "")>
+                            @(c.YaMatriculado ? "Matriculado" : "Inscribirme")
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<!-- Modal de selección de horario -->
+<div class="modal fade" id="modalHorarios" tabindex="-1" aria-labelledby="modalHorariosLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="modalHorariosLabel">Seleccionar horario</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+            <div class="modal-body">
+                <form id="formInscripcion" method="post" action="@Url.Action("Inscribirme", "Matriculas")">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="cursoId" id="cursoId" />
+
+                    <div class="mb-3">
+                        <label for="horarioId" class="form-label">Horarios disponibles</label>
+                        <select class="form-select" id="horarioId" name="horarioId" required>
+                            <option value="">Seleccione un horario</option>
+                        </select>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Confirmar inscripción</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+    @section Scripts {
+        <script>
+$(document).ready(function () {
+    $(".btn-inscribirme").on("click", function () {
+        var cursoId = $(this).data("curso-id");
+        var cursoNombre = $(this).data("curso-nombre");
+
+        $("#cursoId").val(cursoId);
+        $("#modalHorariosLabel").text("Seleccionar horario para " + cursoNombre);
+
+        var $horarioSelect = $("#horarioId");
+        $horarioSelect.empty().append('<option value="">Cargando horarios...</option>');
+
+        $.get('@Url.Action("ObtenerHorariosPorCurso", "Matriculas")', { cursoId: cursoId })
+            .done(function (data) {
+                $horarioSelect.empty();
+
+                if (data.length > 0) {
+                    $horarioSelect.append('<option value="">Seleccione un horario</option>');
+                    $.each(data, function (i, h) {
+                        $horarioSelect.append(
+                            `<option value="${h.HorarioId}">${h.Dia} - ${h.Hora} (${h.Aula})</option>`
+                        );
+                    });
+                } else {
+                    $horarioSelect.append('<option value="">No hay horarios disponibles</option>');
+                }
+            })
+            .fail(function () {
+                $horarioSelect.empty().append('<option value="">Error al cargar horarios</option>');
+            });
+
+        $("#modalHorarios").modal("show");
+    });
+});
+
+        </script>
+    }
+
+}

@@ -1,0 +1,28 @@
+@model Harmonia.Models.EvaluacionDocenteFormularioVM
+@{
+    ViewBag.Title = "Editar evaluaci&oacute;n docente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">Editar evaluaci&oacute;n</h2>
+            <p class="text-muted mb-0">Actualiza el enlace del formulario, fechas o estado de publicaci&oacute;n.</p>
+        </div>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Volver al listado</a>
+    </div>
+
+    @using (Html.BeginForm("Editar", "EvaluacionDocente", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.Id)
+        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+        @Html.Partial("_EvaluacionFormFields", Model)
+
+        <div class="mt-4">
+            <button type="submit" class="btn btn-primary me-2">Guardar cambios</button>
+            <a href="@Url.Action("Index")" class="btn btn-link">Cancelar</a>
+        </div>
+    }
+</div>

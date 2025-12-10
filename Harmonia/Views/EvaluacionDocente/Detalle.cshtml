@@ -1,0 +1,45 @@
+@model Harmonia.Models.EvaluacionDocenteDetalleVM
+@{
+    ViewBag.Title = "Detalle de evaluaci&oacute;n";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <div>
+            <h2 class="mb-0">@Model.Titulo</h2>
+            <p class="text-muted mb-0">Vigente del @Model.FechaInicio.ToString("dd/MM/yyyy HH:mm") al @Model.FechaFin.ToString("dd/MM/yyyy HH:mm").</p>
+        </div>
+        <a href="@Url.Action("Index")" class="btn btn-outline-secondary">Volver</a>
+    </div>
+
+    <div class="card mb-4">
+        <div class="card-body">
+            <p class="mb-3">@Model.Descripcion</p>
+            <div class="d-flex flex-wrap gap-3">
+                <span class="badge @(Model.Publicado ? "bg-success" : "bg-secondary")">
+                    @(Model.Publicado ? "Publicado" : "No publicado")
+                </span>
+                <span class="badge @(Model.MostrarComoIframe ? "bg-info text-dark" : "bg-light text-dark")">
+                    @(Model.MostrarComoIframe ? "Modo iframe" : "Modo enlace")
+                </span>
+                <a class="badge bg-primary" href="@Model.UrlFormulario" target="_blank" rel="noopener">Abrir en Google Forms</a>
+            </div>
+        </div>
+    </div>
+
+    @if (Model.MostrarComoIframe && !string.IsNullOrWhiteSpace(Model.UrlEmbed))
+    {
+        <div class="ratio ratio-4x3 mb-3" style="min-height: 600px;">
+            <iframe src="@Model.UrlEmbed" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">
+                Cargando...
+            </iframe>
+        </div>
+    }
+    else
+    {
+        <div class="alert alert-info">
+            Este formulario se mostrar&aacute; como enlace externo para los estudiantes.
+        </div>
+    }
+</div>

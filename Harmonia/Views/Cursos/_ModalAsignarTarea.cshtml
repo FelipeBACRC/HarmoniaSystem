@@ -1,0 +1,39 @@
+﻿@model Harmonia.Models.TrabajoClaseVM
+
+<div class="modal fade" id="modalAsignarTarea" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header bg-primary text-white">
+                <h5 class="modal-title">Asignar Tarea</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+            </div>
+
+            <form id="formAsignarTarea" enctype="multipart/form-data" method="post" action="@Url.Action("AsignarTarea", "Cursos")">
+                <div class="modal-body">
+                    @Html.HiddenFor(m => m.CursoId)
+                    @Html.HiddenFor(m => m.NumeroClase)
+
+                    <div class="mb-3">
+                        <label class="form-label">Título</label>
+                        @Html.TextBoxFor(m => m.Titulo, new { @class = "form-control", required = "required" })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Descripción</label>
+                        @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", rows = 3 })
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Archivo</label>
+                        <input type="file" name="Archivo" class="form-control" />
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                    <button type="submit" class="btn btn-primary">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>

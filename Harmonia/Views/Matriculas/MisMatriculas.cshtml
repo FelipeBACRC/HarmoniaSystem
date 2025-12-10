@@ -1,0 +1,65 @@
+﻿@model List<Harmonia.Models.MatriculaResumenModel>
+@{
+    ViewBag.Title = "Mis matrículas";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-4">
+        <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Matrículas</h5>
+        <h1>Mis matrículas</h1>
+    </div>
+
+    @if (TempData["MatriculaMensaje"] != null)
+    {
+        <div class="alert alert-info">@TempData["MatriculaMensaje"]</div>
+    }
+
+    <div class="mb-3 float-end">
+        <a class="btn btn-primary" href="@Url.Action("ListarCursos","Matriculas")">Ver cursos disponibles</a>
+        <a class="btn btn-primary" href="@Url.Action("HistorialAcademico","Matriculas")">Historial académico</a>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Curso</th>
+                    <th>Profesor</th>
+                    <th>Dia del Curso</th>
+                    <th>Hora del Curso</th>
+                    <th>Aula</th>
+                    <th>Fecha de matrícula</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var m in Model)
+                    {
+                        <tr>
+                            <td>@m.NombreCurso</td>
+                            <td>@m.Profesor</td>
+                            <td>@m.DiaCurso</td>
+                            <td>@m.HoraCurso</td>
+                            <td>@m.Aula</td>
+                            <td>@m.FechaMatricula.ToString("dd/MM/yyyy")</td>
+                            <td>
+                                <a class="btn btn-warning btn-sm text-nowrap"
+                                   href="@Url.Action("Crear","Excepciones", new { cursoId = m.CursoId, fecha = DateTime.Today.ToString("yyyy-MM-dd") })">
+                                    Solicitar excepción
+                                </a>
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr><td colspan="7" class="text-center">Aún no tienes matrículas.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

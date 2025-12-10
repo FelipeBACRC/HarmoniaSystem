@@ -1,0 +1,106 @@
+﻿@model Harmonia.Models.CalificacionViewModel
+
+@{
+    ViewBag.Title = "Calificar Estudiantes";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container-fluid py-5">
+    <div class="container pb-2">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0">@Model.Curso.Nombre - Calificaciones</h2>
+        </div>
+
+        @using (Html.BeginForm("GuardarCalificaciones", "Cursos", FormMethod.Post))
+        {
+            @Html.HiddenFor(m => m.Curso.Id)
+
+            <table class="table table-bordered align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Estudiante</th>
+                        <th>Promedio de Satisfacción</th>
+                        <th>Retroalimentación</th>
+                        <th>Estado</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @if (Model.Calificaciones != null && Model.Calificaciones.Any())
+                    {
+                        for (int i = 0; i < Model.Calificaciones.Count; i++)
+                        {
+                            var cal = Model.Calificaciones[i];
+                            var estadoTexto = cal.Nota >= 70 ? "Aprobado" : "Reprobado";
+                            var estadoClase = cal.Nota >= 70 ? "bg-success" : "bg-danger";
+
+                            <tr>
+                                <td>@cal.NombreEstudiante</td>
+                                <td>
+                                    <input type="number"
+                                           name="Calificaciones[@i].Nota"
+                                           value="@cal.Nota"
+                                           class="form-control form-control-sm nota-input"
+                                           min="0" max="100"
+                                           data-estado-id="estado-@i" />
+                                </td>
+                                <td>
+                                    <textarea name="Calificaciones[@i].Retroalimentacion"
+                                              class="form-control form-control-sm"
+                                              rows="1">@cal.Retroalimentacion</textarea>
+                                </td>
+                                <td class="text-center">
+                                    <span id="estado-@i" class="badge @estadoClase">@estadoTexto</span>
+                                </td>
+                                <td style="display:none">
+                                    <input type="hidden" name="Calificaciones[@i].EstudianteId" value="@cal.EstudianteId" />
+                                </td>
+                            </tr>
+                        }
+                    }
+                    else
+                    {
+                        <tr>
+                            <td colspan="4" class="text-center text-muted">
+                                No hay estudiantes registrados para calificar.
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+
+            <div class="text-end mt-3">
+                <a href="@Url.Action("CursoInformacion", "Cursos", new { id = Model.Curso.Id })" class="btn btn-outline-dark">
+                    Cancelar
+                </a>
+                <button type="submit" class="btn btn-primary">
+                    Guardar calificaciones
+                </button>
+            </div>
+        }
+    </div>
+</div>
+@section Scripts {
+    <script>
+        document.querySelectorAll(".nota-input").forEach(input => {
+            input.addEventListener("input", function () {
+                const estadoEl = document.getElementById(this.dataset.estadoId);
+                const nota = parseFloat(this.value);
+                if (isNaN(nota)) return;
+
+                if (nota >= 70) {
+                    estadoEl.textContent = "Logrado";
+                    estadoEl.classList.remove("bg-warning");
+                    estadoEl.classList.add("bg-success");
+                } else {
+                    estadoEl.textContent = "En proceso";
+                    estadoEl.classList.remove("bg-success");
+                    estadoEl.classList.add("bg-warning");
+                }
+            });
+        });
+    </script>
+
+}
+
+

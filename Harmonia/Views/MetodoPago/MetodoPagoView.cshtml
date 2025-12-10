@@ -1,0 +1,33 @@
+﻿@model IEnumerable<Harmonia.Models.MetodoPagoModel>
+
+@{
+    ViewBag.Title = "Métodos de Pago Disponibles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container py-5">
+    <div class="text-center mb-5">
+        <h5 class="text-primary text-uppercase mb-3" style="letter-spacing: 5px;">Pagos</h5>
+        <h1>Métodos de Pago</h1>
+    </div>
+
+    <div class="row">
+        @foreach (var metodo in Model)
+        {
+            <div class="col-lg-4 col-md-6 mb-4">
+                <div class="rounded overflow-hidden shadow-sm border border-light">
+                    <img class="img-fluid"
+                         src="@(metodo.Imagen ?? "~/Images/default-payment.png")"
+                         alt="Imagen de @metodo.Nombre"
+                         style="height:180px; object-fit:contain; width:100%;" />
+
+                    <div class="bg-light p-4">
+                        <h5 class="fw-bold text-center">@metodo.Nombre</h5>
+                        <p class="text-muted text-center">@metodo.Descripcion</p>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+

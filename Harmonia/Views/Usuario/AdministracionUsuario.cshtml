@@ -1,0 +1,59 @@
+﻿@model IEnumerable<Harmonia.EF.Usuario>
+@{
+    ViewBag.Title = "AdministracionUsuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="container mt-4">
+        <h2 class="text-lg-center">Gestión de Usuarios</h2>
+        <br />
+        <div class="d-flex justify-content-end">
+            <a href="@Url.Action("Registro", "Usuario")" class="btn btn-primary mb-2">
+                <i class="fa fa-plus"></i> Crear Usuario
+            </a>
+        </div>
+        <table id="tablaUsuarios" class="table table-bordered mt-4 text-center display">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nombre</th>
+                    <th>Apellido</th>
+                    <th>Email</th>
+                    <th>Dirección</th>
+                    <th>Rol</th>
+                    <th>Estado Usuario</th>
+                    <th>Acción</th>
+
+
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var usuarios in Model)
+                {
+                    <tr>
+                        <td>@usuarios.Id</td>
+                        <td>@usuarios.Nombre</td>
+                        <td>@usuarios.Apellido</td>
+                        <td>@usuarios.Email</td>
+                        <td>@usuarios.Direccion</td>
+                        <td>
+                            @usuarios.Rol.Nombre
+                        </td>
+                        <td>
+                            @(usuarios.EstadoUsuario
+                            ? Html.Raw("<span class='badge bg-success'>Activo</span>")
+                            : Html.Raw("<span class='badge bg-danger'>Inactivo</span>"))
+                        </td>
+
+                        <td>
+                            <a href="@Url.Action("EditarUsuario", "Usuario" , new { id = usuarios.Id })" class="btn btn-sm btn-outline-primary">
+                                <i class="fa fa-edit"></i>
+                            </a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</main>

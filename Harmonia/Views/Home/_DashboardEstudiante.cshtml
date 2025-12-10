@@ -1,0 +1,109 @@
+﻿@model Harmonia.Models.DashboardEstudianteVM
+
+<div class="row">
+    <!-- KPI 1 -->
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Promedio General</h6>
+            <h2>@Model.PromedioGeneral.ToString("F1")</h2>
+        </div>
+    </div>
+
+    <!-- KPI 2 -->
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Asistencia</h6>
+            <h2>@Model.PorcentajeAsistencia %</h2>
+        </div>
+    </div>
+
+    <!-- KPI 3 -->
+    <div class="col-md-4">
+        <div class="card shadow-sm p-3 text-center">
+            <h6>Estado Académico</h6>
+            <h2>
+                @(Model.PromedioGeneral >= 70 ? "Aprobado" : "En riesgo")
+            </h2>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="row">
+    <!-- GRÁFICO LÍNEAS -->
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+            <h5 class="text-center">Evolución de Notas</h5>
+            <canvas id="chartEvolucionNotas"></canvas>
+        </div>
+    </div>
+
+    <!-- GRÁFICO BARRAS -->
+    <div class="col-md-6">
+        <div class="card p-3 shadow-sm">
+            <h5 class="text-center">Promedio por Materia</h5>
+            <canvas id="chartPromediosMaterias"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="row mt-4">
+    <!-- GRÁFICO DONUT -->
+    <div class="col-md-6" >
+        <div class="card p-3 shadow-sm">
+            <h5 class="text-center">Aprobadas vs Reprobadas</h5>
+            <canvas id="chartAprobadas"></canvas>
+        </div>
+    </div>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+    /* ============================
+       DASHBOARD ESTUDIANTE
+       ============================ */
+    @if (Model != null)
+    {
+        <text>
+        // EVOLUCIÓN DE NOTAS
+        new Chart(document.getElementById("chartEvolucionNotas"), {
+            type: 'line',
+            data: {
+                labels: @Html.Raw(Json.Encode(Model.LabelsEvolucionNotas)),
+                datasets: [{
+                    label: 'Nota',
+                    data: @Html.Raw(Json.Encode(Model.DataEvolucionNotas)),
+                    tension: 0.3,
+                    fill: false
+                }]
+            }
+        });
+
+        // PROMEDIO POR MATERIA
+        new Chart(document.getElementById("chartPromediosMaterias"), {
+            type: 'bar',
+            data: {
+                labels: @Html.Raw(Json.Encode(Model.MateriasLabels)),
+                datasets: [{
+                    label: 'Promedio',
+                    data: @Html.Raw(Json.Encode(Model.MateriasPromedios))
+                }]
+            }
+        });
+
+        // DONUT APROBADAS / REPROBADAS
+        new Chart(document.getElementById("chartAprobadas"), {
+            type: 'doughnut',
+            data: {
+                labels: ["Aprobadas", "Reprobadas"],
+                datasets: [{
+                    data: [@Model.CantAprobadas, @Model.CantReprobadas],
+                    backgroundColor: ["#4CAF50", "#F44336"]
+                }]
+            }
+        });
+        </text>
+    }
+});
+</script>

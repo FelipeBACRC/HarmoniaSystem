@@ -1,0 +1,39 @@
+﻿﻿
+<!DOCTYPE html>
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/Images/logo-academia-png-100.png" />
+    <title>@ViewBag.Title - Charlenne Stewart Academy</title>
+    <link href="~/Content/style.css" rel="stylesheet" />
+</head>
+<body>
+    <div class="main-wrapper">
+        @RenderBody()
+    </div>
+    <script src="~/Scripts/jquery.min.js"></script>
+    <script src="~/Scripts/popper.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script>
+        $(function () {
+            $('[data-toggle="tooltip"]').tooltip();
+            $(".preloader").fadeOut();
+            $('#to-recover').on("click", function () {
+                $("#loginform").slideUp();
+                $("#recoverform").fadeIn();
+            });
+        });
+
+    </script>
+    @if (TempData["RecuperarExitoso"] != null && (bool)TempData["RecuperarExitoso"])
+    {
+        <script>
+            $(document).ready(function () {
+                $('#recuperarContrasenaModal').modal('show');
+            });
+        </script>
+    }
+</body>

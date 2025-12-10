@@ -1,0 +1,73 @@
+﻿@model Harmonia.Models.DashboardProfesorVM
+
+<div class="row">
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h6>Cursos Asignados</h6>
+            <h2>@Model.TotalCursos</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h6>Estudiantes Totales</h6>
+            <h2>@Model.TotalEstudiantes</h2>
+        </div>
+    </div>
+
+    <div class="col-md-4">
+        <div class="card p-3 shadow-sm text-center">
+            <h6>Promedio General</h6>
+            <h2>@Model.PromedioGeneral.ToString("F1")</h2>
+        </div>
+    </div>
+</div>
+
+<hr />
+
+<div class="row mt-4">
+    <!-- BARRAS -->
+    <div class="col-md-6 mb-4">
+        <div class="card p-3 shadow-sm" style="max-width:600px; height:300px; margin:auto;">
+            <h5 class="text-center">Promedio por Curso</h5>
+            <canvas id="chartCursos"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<script>
+window.addEventListener('DOMContentLoaded', function() {
+
+    @if (Model != null)
+    {
+        <text>
+     
+       new Chart(document.getElementById("chartCursos"), {
+    type: 'bar',
+    data: {
+        labels: @Html.Raw(Json.Encode(Model.CursosLabels)),
+        datasets: [{
+            label: "Promedio",
+            data: @Html.Raw(Json.Encode(Model.CursosPromedios)),
+            backgroundColor: "#2196F3"
+        }]
+    },
+    options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        scales: {
+            y: {
+                beginAtZero: true,
+                min: 0,
+                max: 100
+            }
+        },
+        animation: false 
+    }
+});
+        </text>
+    }
+});
+</script>
+

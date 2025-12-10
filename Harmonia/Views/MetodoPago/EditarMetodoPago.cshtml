@@ -1,0 +1,78 @@
+﻿@model Harmonia.Models.MetodoPagoModel
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<main>
+    <div class="auth-wrapper d-flex no-block justify-content-center align-items-center">
+        <div class="auth-box p-4" style="width: 95%; max-width: 600px;">
+            <div class="logo m-3 text-center">
+                <span class="db"><img src="~/Images/logo-academia-png-100.png" /></span>
+                <br />
+                <h2 class="font-medium m-b-20">Editar Método de Pago</h2>
+                <br />
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    @using (Html.BeginForm("EditarMetodoPago", "MetodoPago", FormMethod.Post, new { enctype = "multipart/form-data", @class = "form-horizontal m-t-20" }))
+                    {
+                        @Html.AntiForgeryToken()
+
+                        @Html.HiddenFor(m => m.Id)
+
+                        if (!string.IsNullOrEmpty(ViewBag.Mensaje))
+                        {
+                            <div class="alert alert-danger" role="alert">
+                                @ViewBag.Mensaje
+                            </div>
+                        }
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Nombre, new { @class = "form-label" })
+                            @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control", placeholder = "Nombre del método", required = "required" })
+                            @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            @Html.LabelFor(m => m.Descripcion, new { @class = "form-label" })
+                            @Html.TextAreaFor(m => m.Descripcion, new { @class = "form-control", placeholder = "Descripción del método", rows = 3 })
+                            @Html.ValidationMessageFor(m => m.Descripcion, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Imagen actual:</label><br />
+                            @if (!string.IsNullOrEmpty(Model.Imagen))
+                            {
+                                <img src="@Url.Content(Model.Imagen)" style="width:130px; border:1px solid #ddd; padding:5px;" />
+                            }
+                            else
+                            {
+                                <p class="text-muted">No tiene imagen.</p>
+                            }
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Cambiar imagen</label>
+                            <input type="file" name="ImagenFile" class="form-control" />
+                            <small class="text-muted">Si subes una imagen nueva, reemplazará la anterior.</small>
+                        </div>
+
+                        <div class="form-check mb-3">
+                            @Html.CheckBoxFor(m => m.Activo, new { @class = "form-check-input", id = "Activo" })
+                            <label class="form-check-label" for="Activo">Activo</label>
+                        </div>
+
+                        <div class="form-group text-end mt-3">
+                            <a href="@Url.Action("AdministrarMetodoPago", "MetodoPago")" class="btn btn-outline-dark">Cancelar</a>
+                            <button class="btn btn-primary" type="submit" style="width: auto; padding-left: 40px; padding-right: 40px;">
+                                Actualizar
+                            </button>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</main>

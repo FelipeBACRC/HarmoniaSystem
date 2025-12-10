@@ -1,0 +1,61 @@
+﻿@{
+    ViewBag.Title = "Teoría Musical";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<main class="container my-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Clases de Teoría Musical en Charlenne</h1>
+        <p class="lead">Aprende los fundamentos de la música, armonía, lectura de partituras y mucho más.</p>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <a href="https://www.musictheory.net/lessons" target="_blank">
+                <img src="https://escuelamusicalonline.com/wp-content/uploads/cat-teoria-musical-web.jpg.webp"
+                     class="img-fluid rounded shadow" alt="Fundamentos musicales">
+            </a>
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-bold mb-3">Fundamentos de la Música</h3>
+            <p>
+                Aprende las bases de la teoría musical, incluyendo notas, escalas, intervalos y ritmo.
+                Ideal para quienes quieren comprender la estructura de cualquier composición.
+            </p>
+            <ul>
+                <li>Lectura de partituras y claves</li>
+                <li>Escalas mayores y menores</li>
+                <li>Ritmo y compases</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 order-md-2">
+            <a href="https://www.teoria.com/" target="_blank">
+                <img src="https://guitarraviva.com/wp-content/uploads/2024/07/como-aprender-teoria-musical.jpg"
+                     class="img-fluid rounded shadow" alt="Armonía musical">
+            </a>
+        </div>
+        <div class="col-md-6 order-md-1">
+            <h3 class="fw-bold mb-3">Armonía y Composición</h3>
+            <p>
+                Desarrolla habilidades para crear progresiones armónicas, entender acordes y construir melodías con coherencia.
+            </p>
+            <ul>
+                <li>Acordes y progresiones armónicas</li>
+                <li>Composición básica de canciones</li>
+                <li>Aplicación práctica en distintos géneros musicales</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="text-center">
+        <a href="@Url.Action("Contacto", "Home")" class="btn btn-primary btn-lg shadow">
+            Inscríbete en Teoría Musical
+        </a>
+    </div>
+</main>

@@ -1,0 +1,61 @@
+﻿@{
+    ViewBag.Title = "Canto";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<main class="container my-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Clases de Canto en Charlenne</h1>
+        <p class="lead">Descubre tu voz y desarrolla tu talento musical con nuestros instructores profesionales.</p>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <a href="https://www.example.com/tecnica-vocal" target="_blank">
+                <img src="https://www.thomann.de/blog/app/uploads/sites/5/2024/04/unlockvoice_header_770x425_a1.png"
+                     class="img-fluid rounded shadow" alt="Clase de canto">
+            </a>
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-bold mb-3">Aprende Técnica Vocal</h3>
+            <p>
+                Nuestras clases de canto están diseñadas para mejorar tu técnica vocal, respiración y afinación.
+                Tanto si eres principiante como avanzado, nuestros instructores te guiarán paso a paso.
+            </p>
+            <ul>
+                <li>Ejercicios de respiración y proyección de voz</li>
+                <li>Interpretación y expresión musical</li>
+                <li>Clases individuales o en grupo</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 order-md-2">
+            <a href="https://www.example.com/desarrollo-artistico" target="_blank">
+                <img src="https://stonkstutors.com/wp-content/uploads/2024/01/Conoce-como-es-un-curso-de-canto-en-linea1-1024x614.jpg"
+                     class="img-fluid rounded shadow" alt="Clase de canto grupo">
+            </a>
+        </div>
+        <div class="col-md-6 order-md-1">
+            <h3 class="fw-bold mb-3">Desarrollo Artístico</h3>
+            <p>
+                En Harmonia fomentamos tu creatividad y estilo personal. Además de técnica vocal, trabajamos la interpretación,
+                el control del escenario y la confianza al cantar.
+            </p>
+            <ul>
+                <li>Entrenamiento de estilos musicales variados</li>
+                <li>Preparación para presentaciones y conciertos</li>
+                <li>Feedback personalizado de cada instructor</li>
+            </ul>
+        </div>
+    </div>
+
+ 
+    <div class="text-center">
+        <a href="@Url.Action("Contacto", "Home")" class="btn btn-primary btn-lg shadow">
+            Inscríbete Ahora
+        </a>
+    </div>
+</main>

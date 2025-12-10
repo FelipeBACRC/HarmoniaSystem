@@ -1,0 +1,80 @@
+﻿@{
+    ViewBag.Title = "Historia de la música";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<main class="container my-5">
+
+    <div class="text-center mb-5">
+        <h1 class="fw-bold text-primary">Historia de la Música</h1>
+        <p class="lead">Explora la evolución de la música a través de las épocas y descubre cómo ha influido en la cultura y el arte.</p>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <a href="https://es.wikipedia.org/wiki/Música_antigua" target="_blank">
+                <img src="https://www.angelvillazon.com/wp-content/uploads/2024/03/Musica-1.jpg"
+                     class="img-fluid rounded shadow" alt="Música antigua">
+            </a>
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-bold mb-3">Música Antigua</h3>
+            <p>
+                La música antigua abarca desde la prehistoria hasta el Renacimiento. Se caracteriza por el uso de instrumentos simples y la transmisión oral de melodías.
+            </p>
+            <ul>
+                <li>Música medieval y gregoriana</li>
+                <li>Instrumentos de cuerda, viento y percusión</li>
+                <li>Influencia de la religión y la cultura en la música</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6 order-md-2">
+            <a href="https://es.wikipedia.org/wiki/Música_barroca" target="_blank">
+                <img src="https://i.ytimg.com/vi/AqSmw46mGUI/hq720.jpg?sqp=-oaymwExCK4FEIIDSFryq4qpAyMIARUAAIhCGAHwAQH4Af4JgALQBYoCDAgAEAEYciBGKCwwDw==&rs=AOn4CLBk8eTE41I9fsij3SgkLT6kUE9BGA"
+                     class="img-fluid rounded shadow" alt="Música barroca y clásica">
+            </a>
+        </div>
+        <div class="col-md-6 order-md-1">
+            <h3 class="fw-bold mb-3">Música Barroca y Clásica</h3>
+            <p>
+                Esta etapa se caracteriza por la complejidad armónica y melódica. Compositores como Bach, Mozart y Beethoven marcaron la evolución de la música occidental.
+            </p>
+            <ul>
+                <li>Desarrollo de la armonía y contrapunto</li>
+                <li>Óperas, sinfonías y conciertos</li>
+                <li>Instrumentos más elaborados como el piano y violín</li>
+            </ul>
+        </div>
+    </div>
+
+
+    <div class="row align-items-center mb-5">
+        <div class="col-md-6">
+            <a href="https://es.wikipedia.org/wiki/Música_contemporánea" target="_blank">
+                <img src="https://musicaenmexico.com.mx/wp-content/uploads/2019/05/Complejidades.jpg"
+                     class="img-fluid rounded shadow" alt="Música moderna y contemporánea">
+            </a>
+        </div>
+        <div class="col-md-6">
+            <h3 class="fw-bold mb-3">Música Moderna y Contemporánea</h3>
+            <p>
+                La música moderna abarca desde el siglo XX hasta hoy, incluyendo géneros como jazz, rock, pop y música electrónica. La innovación tecnológica ha sido clave en esta etapa.
+            </p>
+            <ul>
+                <li>Experimentación con nuevos sonidos y estilos</li>
+                <li>Influencia de la cultura popular y medios de comunicación</li>
+                <li>Producción musical digital y electrónica</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="text-center">
+        <a href="@Url.Action("Contacto", "Home")" class="btn btn-primary btn-lg shadow">
+            Descubre más cursos de música
+        </a>
+    </div>
+</main>

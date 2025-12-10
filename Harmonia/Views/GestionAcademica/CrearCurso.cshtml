@@ -1,0 +1,225 @@
+﻿@model Harmonia.Models.CursoModel
+@{
+    ViewBag.Title = "Crear Curso";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-light text-white">
+            <h3 class="mb-0">Crear Curso</h3>
+        </div>
+        <div class="card-body">
+            @using (Html.BeginForm("CrearCurso", "GestionAcademica", FormMethod.Post, new { enctype = "multipart/form-data" }))
+            {
+                @Html.AntiForgeryToken()
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Nombre, new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(m => m.Nombre, new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.Nombre, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.ProfesorId, "Profesor", new { @class = "form-label fw-bold" })
+                    @Html.DropDownListFor(m => m.ProfesorId, Model.Profesores, "-- Seleccione --", new { @class = "form-control" })
+                    @Html.ValidationMessageFor(m => m.ProfesorId, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.ImagenCurso, "Imagen del Curso", new { @class = "form-label fw-bold" })
+                    @Html.TextBoxFor(m => m.ImagenCurso, new { type = "file", @class = "form-control", accept = "image/*" })
+                    @Html.ValidationMessageFor(m => m.ImagenCurso, "", new { @class = "text-danger" })
+                </div>
+
+
+                <div class="mb-4 form-check">
+                    @Html.CheckBoxFor(m => m.RequiereInstrumento, new { @class = "form-check-input" })
+                    @Html.LabelFor(m => m.RequiereInstrumento, new { @class = "form-check-label fw-bold" })
+                </div>
+
+                <div class="card mb-4">
+                    <div class="card-header bg-light text-dark fw-semibold border-bottom rounded-top">
+                        Horarios del Curso
+                    </div>
+
+                    <div class="card-body" id="horariosContainer">
+                        @for (int i = 0; i < Model.Horarios.Count; i++)
+                        {
+                            <div class="border p-3 rounded mb-4 bg-light horario-item">
+                                @Html.HiddenFor(m => m.Horarios[i].Id)
+
+                                <div class="row g-3 mb-3">
+                                    <div class="col-md-4">
+                                        @Html.LabelFor(m => m.Horarios[i].DiaId, "Día de la semana", new { @class = "form-label fw-bold" })
+                                        @Html.DropDownListFor(
+                                            m => m.Horarios[i].DiaId,
+                                            new SelectList(Model.Dias, "Value", "Text", Model.Horarios[i].DiaId),
+                                            "-- Seleccionar día --",
+                                            new { @class = "form-select" }
+                                        )
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        @Html.LabelFor(m => m.Horarios[i].HoraId, "Horario", new { @class = "form-label fw-bold" })
+                                        @Html.DropDownListFor(
+                                            m => m.Horarios[i].HoraId,
+                                            new SelectList(Model.Horas, "Value", "Text", Model.Horarios[i].HoraId),
+                                            "-- Seleccionar hora --",
+                                            new { @class = "form-select" }
+                                        )
+                                    </div>
+
+                                    <div class="col-md-4">
+                                        @Html.LabelFor(m => m.Horarios[i].AulaId, "Aula", new { @class = "form-label fw-bold" })
+                                        @Html.DropDownListFor(
+                                            m => m.Horarios[i].AulaId,
+                                            new SelectList(Model.Aulas, "Value", "Text", Model.Horarios[i].AulaId),
+                                            "-- Seleccionar aula --",
+                                            new { @class = "form-select" }
+                                        )
+
+                                        <div class="d-flex justify-content-end gap-2 mt-2">
+                                            <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar-horario d-inline-flex align-items-center text-nowrap">
+                                                <i class="fas fa-minus me-2"></i> Quitar horario
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mb-2">
+                                    <label class="fw-bold">Estudiantes asignados a este horario:</label>
+                                    <div class="row">
+                                        @for (int j = 0; j < Model.Estudiantes.Count(); j++)
+                                        {
+                                            var estudiante = Model.Estudiantes.ElementAt(j);
+                                            var idCheckbox = $"Horario_{i}_Est_{estudiante.Value}";
+                                            var isChecked = Model.Horarios[i].EstudiantesSeleccionados != null &&
+                                                            Model.Horarios[i].EstudiantesSeleccionados.Contains(estudiante.Value);
+
+                                            <div class="col-md-3">
+                                                <div class="form-check">
+                                                    <input type="checkbox"
+                                                           class="form-check-input"
+                                                           id="@idCheckbox"
+                                                           name="Horarios[@i].EstudiantesSeleccionados"
+                                                           value="@estudiante.Value"
+                                                           @(isChecked ? "checked" : "") />
+                                                    <label class="form-check-label" for="@idCheckbox">
+                                                        @estudiante.Text
+                                                    </label>
+                                                </div>
+                                            </div>
+                                        }
+                                    </div>
+
+                                </div>
+                            </div>
+                        }
+                        <div class="text-end mt-3 mb-3">
+                            <button type="button" id="btnAgregarHorario" class="btn btn-outline-success btn-sm d-inline-flex align-items-center text-nowrap">
+                                <i class="fas fa-plus me-2"></i> Agregar horario
+                            </button>
+                        </div>
+
+                    </div>
+                    <div class="text-end pb-2 pr-3">
+                        <a href="@Url.Action("Gestion", "GestionAcademica")" class="btn btn-outline-dark">Cancelar</a>
+                        <button type="submit" class="btn btn-primary">Guardar</button>
+                    </div>
+                </div>
+
+        @section scripts {
+            <script>
+      $(document).ready(function () {
+          let index = $(".horario-item").length;
+
+
+          $("#btnAgregarHorario").click(function () {
+              let nuevo = `
+              <div class="border p-3 rounded mb-4 bg-light horario-item">
+                  <input type="hidden" name="Horarios[${index}].Id" value="0" />
+
+                  <div class="row g-3 mb-3">
+                      <div class="col-md-4">
+                          <label class="form-label fw-bold">Día de la semana</label>
+                          <select name="Horarios[${index}].DiaId" class="form-select">
+                              <option value="">-- Seleccionar día --</option>
+                              @foreach (var dia in Model.Dias)
+                              {
+                                  <text><option value="@dia.Value">@dia.Text</option></text>
+                              }
+                          </select>
+                      </div>
+
+                      <div class="col-md-4">
+                          <label class="form-label fw-bold">Horario</label>
+                          <select name="Horarios[${index}].HoraId" class="form-select">
+                              <option value="">-- Seleccionar hora --</option>
+                              @foreach (var hora in Model.Horas)
+                              {
+                                  <text><option value="@hora.Value">@hora.Text</option></text>
+                              }
+                          </select>
+                      </div>
+
+                      <div class="col-md-4">
+                          <label class="form-label fw-bold">Aula</label>
+                          <select name="Horarios[${index}].AulaId" class="form-select">
+                              <option value="">-- Seleccionar aula --</option>
+                              @foreach (var aula in Model.Aulas)
+                              {
+                                  <text><option value="@aula.Value">@aula.Text</option></text>
+                              }
+                          </select>
+
+                          <div class="d-flex justify-content-end gap-2 mt-2">
+                              <button type="button" class="btn btn-outline-danger btn-sm btn-eliminar-horario d-inline-flex align-items-center text-nowrap">
+                                  <i class="fas fa-minus me-2"></i> Quitar horario
+                              </button>
+                          </div>
+                      </div>
+                  </div>
+
+                  <div class="mb-2">
+                      <label class="fw-bold">Estudiantes asignados a este horario:</label>
+                      <div class="row">
+                          @for (int j = 0; j < Model.Estudiantes.Count(); j++)
+                          {
+                              var estudiante = Model.Estudiantes.ElementAt(j);
+                              <text>
+                              <div class="col-md-3">
+                                  <div class="form-check">
+                                      <input type="checkbox"
+                                             class="form-check-input"
+                                             name="Horarios[${index}].EstudiantesSeleccionados"
+                                             value="@estudiante.Value" />
+                                      <label class="form-check-label">@estudiante.Text</label>
+                                  </div>
+                              </div>
+                              </text>
+                          }
+                      </div>
+                  </div>
+              </div>
+              `;
+
+              $("#horariosContainer").append(nuevo);
+              index++;
+          });
+
+          $(document).on("click", ".btn-eliminar-horario", function () {
+              if ($(".horario-item").length > 1) {
+                  $(this).closest(".horario-item").remove();
+              } else {
+                  alert("Debe haber al menos un horario.");
+              }
+          });
+      });
+            </script>
+        }
+    }
+
+</div>
+</div>
+</div>

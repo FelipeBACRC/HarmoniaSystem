@@ -1,0 +1,57 @@
+﻿﻿@using System.Configuration
+@using System.Web
+
+@{
+    // Número configurado en Web.config (ejemplo en AppSettings)
+    var number = ConfigurationManager.AppSettings["WhatsAppNumber"] ?? "50688892380";
+    var prefill = ConfigurationManager.AppSettings["WhatsAppPrefill"] ?? "Tengo una consulta sobre la academia.";
+
+    // Si hay usuario en sesión, agrega su nombre al mensaje
+    var usuario = Session["Usuario"] as Harmonia.Models.UsuarioModel;
+    var nombre = usuario?.GetFullName();
+    if (!string.IsNullOrWhiteSpace(nombre))
+    {
+        prefill = $"Hola, soy {nombre}. {prefill}";
+    }
+
+    var text = HttpUtility.UrlEncode(prefill);
+
+    // ✅ usa api.whatsapp.com (más estable que wa.me)
+    var href = $"https://api.whatsapp.com/send?phone={number}&text={text}";
+}
+
+<a href="@href" class="whatsapp-float" target="_blank" rel="noopener" aria-label="Contactar por WhatsApp">
+    <span class="whatsapp-icon" aria-hidden="true"></span>
+</a>
+
+<style>
+    .whatsapp-float {
+        position: fixed;
+        right: 24px;
+        bottom: 96px; /* se subió para no tapar el botón de subir */
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: #25D366;
+        box-shadow: 0 6px 16px rgba(0,0,0,.2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        text-decoration: none;
+        transition: transform .15s ease;
+    }
+    .whatsapp-float:hover {
+        transform: scale(1.06);
+    }
+    .whatsapp-icon {
+        width: 28px;
+        height: 28px;
+        display: inline-block;
+        background: url('@Url.Content("~/Images/whatsapp-logo.png")') no-repeat center/contain;
+        filter: brightness(0) invert(1);
+    }
+    @@media (max-width:768px) {
+        .whatsapp-float { right: 16px; bottom: 88px; }
+    }
+</style>

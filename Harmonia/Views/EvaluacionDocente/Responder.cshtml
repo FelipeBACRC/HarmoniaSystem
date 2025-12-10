@@ -1,0 +1,44 @@
+@model Harmonia.Models.EvaluacionDocenteEstudianteVM
+@{
+    ViewBag.Title = "Evaluaci&oacute;n docente";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="container my-5">
+    <h2 class="mb-4">Evaluaci&oacute;n docente</h2>
+
+    @if (!Model.HayFormularioActivo)
+    {
+        <div class="alert alert-info">
+            En este momento no hay evaluaciones disponibles. Vuelve a revisar m&aacute;s adelante o consulta con administraci&oacute;n.
+        </div>
+    }
+    else
+    {
+        <div class="card mb-4">
+            <div class="card-body">
+                <h4 class="card-title mb-2">@Model.Titulo</h4>
+                <p class="card-text">@Model.Descripcion</p>
+                <p class="text-muted mb-0">Disponibilidad hasta @Model.FechaFin.ToString("dd/MM/yyyy HH:mm").</p>
+            </div>
+        </div>
+
+        if (Model.MostrarComoIframe && !string.IsNullOrWhiteSpace(Model.UrlEmbed))
+        {
+            <div class="ratio ratio-3x4" style="min-height: 600px;">
+                <iframe src="@Model.UrlEmbed" width="100%" height="100%" frameborder="0" marginheight="0" marginwidth="0">
+                    Cargando...
+                </iframe>
+            </div>
+        }
+        else
+        {
+            <div class="text-center">
+                <a class="btn btn-primary btn-lg" href="@Model.UrlFormulario" target="_blank" rel="noopener">
+                    Abrir formulario
+                </a>
+                <p class="text-muted mt-3">Se abrir&aacute; en una nueva pesta&ntilde;a.</p>
+            </div>
+        }
+    }
+</div>
